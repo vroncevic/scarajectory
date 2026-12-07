@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>scarajectory.infrastructure.gui.editor.editor module &#8212; scarajectory 1.0.4 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/classic.css?v=514cf933" />
+    
+    <script src="_static/documentation_options.js?v=71272d9f"></script>
+    <script src="_static/doctools.js?v=888ff710"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="scarajectory.infrastructure.gui.editor.factory module" href="scarajectory.infrastructure.gui.editor.factory.html" />
+    <link rel="prev" title="scarajectory.infrastructure.gui.editor.table.table module" href="scarajectory.infrastructure.gui.editor.table.table.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.infrastructure.gui.editor.factory.html" title="scarajectory.infrastructure.gui.editor.factory module"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.infrastructure.gui.editor.table.table.html" title="scarajectory.infrastructure.gui.editor.table.table module"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">scarajectory 1.0.4 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" >scarajectory</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="scarajectory.html" >scarajectory package</a> &#187;</li>
+          <li class="nav-item nav-item-3"><a href="scarajectory.infrastructure.html" >scarajectory.infrastructure package</a> &#187;</li>
+          <li class="nav-item nav-item-4"><a href="scarajectory.infrastructure.gui.html" >scarajectory.infrastructure.gui package</a> &#187;</li>
+          <li class="nav-item nav-item-5"><a href="scarajectory.infrastructure.gui.editor.html" accesskey="U">scarajectory.infrastructure.gui.editor package</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">scarajectory.infrastructure.gui.editor.editor module</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="module-scarajectory.infrastructure.gui.editor.editor">
+<span id="scarajectory-infrastructure-gui-editor-editor-module"></span><h1>scarajectory.infrastructure.gui.editor.editor module<a class="headerlink" href="#module-scarajectory.infrastructure.gui.editor.editor" title="Link to this heading">¶</a></h1>
+<dl class="simple">
+<dt>Module</dt><dd><p>editor.py</p>
+</dd>
+<dt>Copyright</dt><dd><p>Copyright (C) 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+scarajectory is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the
+Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+scarajectory is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See the GNU General Public License for more details.
+You should have received a copy of the GNU General Public License along
+with this program. If not, see &lt;<a class="reference external" href="http://www.gnu.org/licenses/">http://www.gnu.org/licenses/</a>&gt;.</p>
+</dd>
+<dt>Info</dt><dd><p>Waypoint editor component wrapping tabular view and numeric coordinate editing strip.</p>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.editor.editor.WaypointEditor">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">scarajectory.infrastructure.gui.editor.editor.</span></span><span class="sig-name descname"><span class="pre">WaypointEditor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">parent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Widget</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bundle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="scarajectory.infrastructure.gui.editor.table.bundle.html#scarajectory.infrastructure.gui.editor.table.bundle.TableBundle" title="scarajectory.infrastructure.gui.editor.table.bundle.TableBundle"><span class="pre">TableBundle</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">table_factory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">type</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="scarajectory.infrastructure.gui.editor.table.factory.html#scarajectory.infrastructure.gui.editor.table.factory.TrajectoryTableFactory" title="scarajectory.infrastructure.gui.editor.table.factory.TrajectoryTableFactory"><span class="pre">TrajectoryTableFactory</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">applier</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="scarajectory.infrastructure.gui.editor.applier.iapplier.html#scarajectory.infrastructure.gui.editor.applier.iapplier.IWaypointEditApplier" title="scarajectory.infrastructure.gui.editor.applier.iapplier.IWaypointEditApplier"><span class="pre">IWaypointEditApplier</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/scarajectory/infrastructure/gui/editor/editor.html#WaypointEditor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Labelframe</span></code></p>
+<p>Waypoint table and inline coordinate editor panel.</p>
+<p>It defines:</p>
+<blockquote>
+<div><dl class="field-list">
+<dt class="field-odd">constants<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="line-block">
+<div class="line">TITLE_TEXT - Container border title text.</div>
+<div class="line">PADDING_FRAME - Container frame padding in pixels.</div>
+<div class="line">PADDING_STRIP - Edit input strip padding in pixels.</div>
+<div class="line">WIDTH_LONG - Column character width for long numeric entries.</div>
+<div class="line">WIDTH_SHORT - Column character width for short numeric entries.</div>
+<div class="line">FMT_COORD - Number formatting template for Cartesian coordinates.</div>
+<div class="line">FMT_PHI - Number formatting template for tool rotation angle.</div>
+<div class="line">FMT_SPEED - Number formatting template for waypoint speed.</div>
+</div>
+</dd>
+<dt class="field-even">attributes<span class="colon">:</span></dt>
+<dd class="field-even"><div class="line-block">
+<div class="line">_bundle - Injected table collaborator bundle.</div>
+<div class="line">_applier - Injected waypoint edit applier collaborator.</div>
+<div class="line">_table - Tabular waypoint view widget.</div>
+<div class="line">_entries - Tuple of coordinate entry widgets in order x, y, z, phi, spd.</div>
+</div>
+</dd>
+<dt class="field-odd">methods<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="line-block">
+<div class="line">__init__ - Initializes waypoint editor container and widgets.</div>
+<div class="line">delete_selected - Deletes currently selected waypoint.</div>
+<div class="line">refresh_table - Refreshes table rows from active plan.</div>
+<div class="line">apply_point_edit - Applies coordinate edits to selected waypoint.</div>
+<div class="line">on_trajectory_updated - Populates coordinate entries on plan changes.</div>
+<div class="line">get_version - Returns component version string.</div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.editor.editor.WaypointEditor.FMT_COORD">
+<span class="sig-name descname"><span class="pre">FMT_COORD</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'{:.2f}'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.FMT_COORD" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.editor.editor.WaypointEditor.FMT_PHI">
+<span class="sig-name descname"><span class="pre">FMT_PHI</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'{:.2f}'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.FMT_PHI" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.editor.editor.WaypointEditor.FMT_SPEED">
+<span class="sig-name descname"><span class="pre">FMT_SPEED</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'{:.1f}'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.FMT_SPEED" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.editor.editor.WaypointEditor.PADDING_FRAME">
+<span class="sig-name descname"><span class="pre">PADDING_FRAME</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.PADDING_FRAME" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.editor.editor.WaypointEditor.PADDING_STRIP">
+<span class="sig-name descname"><span class="pre">PADDING_STRIP</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.PADDING_STRIP" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.editor.editor.WaypointEditor.TITLE_TEXT">
+<span class="sig-name descname"><span class="pre">TITLE_TEXT</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'</span> <span class="pre">[</span> <span class="pre">Trajectory</span> <span class="pre">Waypoints</span> <span class="pre">]</span> <span class="pre">'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.TITLE_TEXT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.editor.editor.WaypointEditor.WIDTH_LONG">
+<span class="sig-name descname"><span class="pre">WIDTH_LONG</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">6</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.WIDTH_LONG" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.editor.editor.WaypointEditor.WIDTH_SHORT">
+<span class="sig-name descname"><span class="pre">WIDTH_SHORT</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.WIDTH_SHORT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.editor.editor.WaypointEditor._applier">
+<span class="sig-name descname"><span class="pre">_applier</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="scarajectory.infrastructure.gui.editor.applier.iapplier.html#scarajectory.infrastructure.gui.editor.applier.iapplier.IWaypointEditApplier" title="scarajectory.infrastructure.gui.editor.applier.iapplier.IWaypointEditApplier"><span class="pre">IWaypointEditApplier</span></a></em><a class="headerlink" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor._applier" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.editor.editor.WaypointEditor._bundle">
+<span class="sig-name descname"><span class="pre">_bundle</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="scarajectory.infrastructure.gui.editor.table.bundle.html#scarajectory.infrastructure.gui.editor.table.bundle.TableBundle" title="scarajectory.infrastructure.gui.editor.table.bundle.TableBundle"><span class="pre">TableBundle</span></a></em><a class="headerlink" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor._bundle" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.editor.editor.WaypointEditor._entries">
+<span class="sig-name descname"><span class="pre">_entries</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">Entry</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor._entries" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.editor.editor.WaypointEditor._table">
+<span class="sig-name descname"><span class="pre">_table</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="scarajectory.infrastructure.gui.editor.table.table.html#scarajectory.infrastructure.gui.editor.table.table.TrajectoryTable" title="scarajectory.infrastructure.gui.editor.table.table.TrajectoryTable"><span class="pre">TrajectoryTable</span></a></em><a class="headerlink" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor._table" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.editor.editor.WaypointEditor.apply_point_edit">
+<span class="sig-name descname"><span class="pre">apply_point_edit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/scarajectory/infrastructure/gui/editor/editor.html#WaypointEditor.apply_point_edit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.apply_point_edit" title="Link to this definition">¶</a></dt>
+<dd><p>Applies coordinate edits to selected waypoint.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Exceptions<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.editor.editor.WaypointEditor.delete_selected">
+<span class="sig-name descname"><span class="pre">delete_selected</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/scarajectory/infrastructure/gui/editor/editor.html#WaypointEditor.delete_selected"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.delete_selected" title="Link to this definition">¶</a></dt>
+<dd><p>Deletes currently selected waypoint.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Exceptions<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.editor.editor.WaypointEditor.get_version">
+<span class="sig-name descname"><span class="pre">get_version</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/scarajectory/infrastructure/gui/editor/editor.html#WaypointEditor.get_version"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.get_version" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the component version string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Component version string.</p>
+</dd>
+<dt class="field-even">Exceptions<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.editor.editor.WaypointEditor.on_trajectory_updated">
+<span class="sig-name descname"><span class="pre">on_trajectory_updated</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/scarajectory/infrastructure/gui/editor/editor.html#WaypointEditor.on_trajectory_updated"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.on_trajectory_updated" title="Link to this definition">¶</a></dt>
+<dd><p>Populates coordinate entries on plan changes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Exceptions<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.editor.editor.WaypointEditor.refresh_table">
+<span class="sig-name descname"><span class="pre">refresh_table</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/scarajectory/infrastructure/gui/editor/editor.html#WaypointEditor.refresh_table"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.refresh_table" title="Link to this definition">¶</a></dt>
+<dd><p>Refreshes table rows from active plan.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Exceptions<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">scarajectory.infrastructure.gui.editor.editor module</a><ul>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor"><code class="docutils literal notranslate"><span class="pre">WaypointEditor</span></code></a><ul>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.FMT_COORD"><code class="docutils literal notranslate"><span class="pre">WaypointEditor.FMT_COORD</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.FMT_PHI"><code class="docutils literal notranslate"><span class="pre">WaypointEditor.FMT_PHI</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.FMT_SPEED"><code class="docutils literal notranslate"><span class="pre">WaypointEditor.FMT_SPEED</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.PADDING_FRAME"><code class="docutils literal notranslate"><span class="pre">WaypointEditor.PADDING_FRAME</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.PADDING_STRIP"><code class="docutils literal notranslate"><span class="pre">WaypointEditor.PADDING_STRIP</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.TITLE_TEXT"><code class="docutils literal notranslate"><span class="pre">WaypointEditor.TITLE_TEXT</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.WIDTH_LONG"><code class="docutils literal notranslate"><span class="pre">WaypointEditor.WIDTH_LONG</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.WIDTH_SHORT"><code class="docutils literal notranslate"><span class="pre">WaypointEditor.WIDTH_SHORT</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor._applier"><code class="docutils literal notranslate"><span class="pre">WaypointEditor._applier</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor._bundle"><code class="docutils literal notranslate"><span class="pre">WaypointEditor._bundle</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor._entries"><code class="docutils literal notranslate"><span class="pre">WaypointEditor._entries</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor._table"><code class="docutils literal notranslate"><span class="pre">WaypointEditor._table</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.apply_point_edit"><code class="docutils literal notranslate"><span class="pre">WaypointEditor.apply_point_edit()</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.delete_selected"><code class="docutils literal notranslate"><span class="pre">WaypointEditor.delete_selected()</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.get_version"><code class="docutils literal notranslate"><span class="pre">WaypointEditor.get_version()</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.on_trajectory_updated"><code class="docutils literal notranslate"><span class="pre">WaypointEditor.on_trajectory_updated()</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.editor.editor.WaypointEditor.refresh_table"><code class="docutils literal notranslate"><span class="pre">WaypointEditor.refresh_table()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="scarajectory.infrastructure.gui.editor.table.table.html"
+                          title="previous chapter">scarajectory.infrastructure.gui.editor.table.table module</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="scarajectory.infrastructure.gui.editor.factory.html"
+                          title="next chapter">scarajectory.infrastructure.gui.editor.factory module</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/scarajectory.infrastructure.gui.editor.editor.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.infrastructure.gui.editor.factory.html" title="scarajectory.infrastructure.gui.editor.factory module"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.infrastructure.gui.editor.table.table.html" title="scarajectory.infrastructure.gui.editor.table.table module"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">scarajectory 1.0.4 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" >scarajectory</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="scarajectory.html" >scarajectory package</a> &#187;</li>
+          <li class="nav-item nav-item-3"><a href="scarajectory.infrastructure.html" >scarajectory.infrastructure package</a> &#187;</li>
+          <li class="nav-item nav-item-4"><a href="scarajectory.infrastructure.gui.html" >scarajectory.infrastructure.gui package</a> &#187;</li>
+          <li class="nav-item nav-item-5"><a href="scarajectory.infrastructure.gui.editor.html" >scarajectory.infrastructure.gui.editor package</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">scarajectory.infrastructure.gui.editor.editor module</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2027, Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

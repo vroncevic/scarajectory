@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>scarajectory.infrastructure.preferences.serial.repository &#8212; scarajectory 1.0.4 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../../_static/classic.css?v=514cf933" />
+    
+    <script src="../../../../../_static/documentation_options.js?v=71272d9f"></script>
+    <script src="../../../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    
+    <link rel="index" title="Index" href="../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../search.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../../../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../../../../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../../../../index.html">scarajectory 1.0.4 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../../../index.html" accesskey="U">Module code</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">scarajectory.infrastructure.preferences.serial.repository</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <h1>Source code for scarajectory.infrastructure.preferences.serial.repository</h1><div class="highlight"><pre>
+<span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
+
+<span class="sd">'''</span>
+<span class="sd">Module</span>
+<span class="sd">    repository.py</span>
+<span class="sd">Copyright</span>
+<span class="sd">    Copyright (C) 2027 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
+<span class="sd">    scarajectory is free software: you can redistribute it and/or modify it</span>
+<span class="sd">    under the terms of the GNU General Public License as published by the</span>
+<span class="sd">    Free Software Foundation, either version 3 of the License, or</span>
+<span class="sd">    (at your option) any later version.</span>
+<span class="sd">    scarajectory is distributed in the hope that it will be useful, but</span>
+<span class="sd">    WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="sd">    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</span>
+<span class="sd">    See the GNU General Public License for more details.</span>
+<span class="sd">    You should have received a copy of the GNU General Public License along</span>
+<span class="sd">    with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span class="sd">Info</span>
+<span class="sd">    Repository managing file-based persistence for serial connection preferences.</span>
+<span class="sd">'''</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassVar</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.utils.reflection</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scaracom.transport.preference.preference</span><span class="w"> </span><span class="kn">import</span> <span class="n">SerialPreference</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">scarajectory.infrastructure.storage.config_io.loader.iloader</span><span class="w"> </span><span class="kn">import</span> <span class="n">IConfigLoader</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scarajectory.infrastructure.storage.config_io.storer.istorer</span><span class="w"> </span><span class="kn">import</span> <span class="n">IConfigStorer</span>
+
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2027, https://vroncevic.github.io/scarajectory'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/scarajectory/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'1.0.4'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Updated'</span>
+
+
+<div class="viewcode-block" id="SerialPreferenceRepository">
+<a class="viewcode-back" href="../../../../../scarajectory.infrastructure.preferences.serial.repository.html#scarajectory.infrastructure.preferences.serial.repository.SerialPreferenceRepository">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">SerialPreferenceRepository</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">        Repository managing file-based persistence for serial connection preferences.</span>
+
+<span class="sd">        It defines:</span>
+
+<span class="sd">            :attributes:</span>
+<span class="sd">                | DEFAULT_CONFIG_FILE - Default file path for storing serial preferences.</span>
+<span class="sd">                | LEGACY_CONFIG_FILE - Legacy file path for backward-compatible fallback.</span>
+<span class="sd">                | DEFAULT_PORT - Default serial port string identifier.</span>
+<span class="sd">                | DEFAULT_BAUD - Default serial baud rate frequency integer.</span>
+<span class="sd">                | _config_file - Path to configuration storage file.</span>
+<span class="sd">                | _loader - Injected IConfigLoader protocol collaborator.</span>
+<span class="sd">                | _storer - Injected IConfigStorer protocol collaborator.</span>
+
+<span class="sd">            :methods:</span>
+<span class="sd">                | __init__ - Initializes repository with injected loader, storer, and config file.</span>
+<span class="sd">                | has_preference - Checks if saved preference configuration file exists on disk.</span>
+<span class="sd">                | load_preference - Reads previously saved serial connection preference using loader.</span>
+<span class="sd">                | save_preference - Persists active serial connection preference to storage using storer.</span>
+<span class="sd">                | get_version - Returns repository semantic version string.</span>
+<span class="sd">                | __str__ - Returns repository instance as string representation.</span>
+<span class="sd">    '''</span>
+
+    <span class="n">DEFAULT_CONFIG_FILE</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s1">'.config'</span> <span class="o">/</span> <span class="s1">'scara'</span> <span class="o">/</span> <span class="s1">'serial_preferences.json'</span>
+    <span class="p">)</span>
+    <span class="n">LEGACY_CONFIG_FILE</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s1">'.config'</span> <span class="o">/</span> <span class="s1">'scara'</span> <span class="o">/</span> <span class="s1">'serial_device.json'</span>
+    <span class="p">)</span>
+    <span class="n">DEFAULT_PORT</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'/dev/ttyACM0'</span>
+    <span class="n">DEFAULT_BAUD</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="mi">115200</span>
+
+    <span class="n">_config_file</span><span class="p">:</span> <span class="n">Path</span>
+    <span class="n">_loader</span><span class="p">:</span> <span class="n">IConfigLoader</span>
+    <span class="n">_storer</span><span class="p">:</span> <span class="n">IConfigStorer</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">loader</span><span class="p">:</span> <span class="n">IConfigLoader</span><span class="p">,</span>
+        <span class="n">storer</span><span class="p">:</span> <span class="n">IConfigStorer</span><span class="p">,</span>
+        <span class="n">config_file</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">            Initializes repository with injected loader, storer, and config path.</span>
+
+<span class="sd">            :param loader: Injected IConfigLoader instance.</span>
+<span class="sd">            :param storer: Injected IConfigStorer instance.</span>
+<span class="sd">            :param config_file: Path to configuration storage file.</span>
+<span class="sd">        '''</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_config_file</span> <span class="o">=</span> <span class="n">config_file</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_loader</span> <span class="o">=</span> <span class="n">loader</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_storer</span> <span class="o">=</span> <span class="n">storer</span>
+
+<div class="viewcode-block" id="SerialPreferenceRepository.has_preference">
+<a class="viewcode-back" href="../../../../../scarajectory.infrastructure.preferences.serial.repository.html#scarajectory.infrastructure.preferences.serial.repository.SerialPreferenceRepository.has_preference">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">has_preference</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">            Checks if saved preference configuration file exists on disk.</span>
+
+<span class="sd">            :return: True if preference file exists, False otherwise.</span>
+<span class="sd">        '''</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_config_file</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="ow">or</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_config_file</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">DEFAULT_CONFIG_FILE</span>
+            <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">LEGACY_CONFIG_FILE</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SerialPreferenceRepository.load_preference">
+<a class="viewcode-back" href="../../../../../scarajectory.infrastructure.preferences.serial.repository.html#scarajectory.infrastructure.preferences.serial.repository.SerialPreferenceRepository.load_preference">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load_preference</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SerialPreference</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">            Reads previously saved serial connection preference using configuration loader.</span>
+
+<span class="sd">            :return: Loaded SerialPreference or default instance if not found.</span>
+<span class="sd">        '''</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">has_preference</span><span class="p">():</span>
+            <span class="k">return</span> <span class="n">SerialPreference</span><span class="p">(</span>
+                <span class="n">port</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">DEFAULT_PORT</span><span class="p">,</span> <span class="n">baud</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">DEFAULT_BAUD</span>
+            <span class="p">)</span>
+
+        <span class="n">target_file</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_config_file</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_config_file</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span>
+            <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">LEGACY_CONFIG_FILE</span>
+        <span class="p">)</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">payload</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_loader</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">target_file</span><span class="p">))</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">SerialPreference</span><span class="p">(</span>
+                    <span class="n">port</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">DEFAULT_PORT</span><span class="p">,</span> <span class="n">baud</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">DEFAULT_BAUD</span>
+                <span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span><span class="s1">'port'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">payload</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="s1">'baud'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">payload</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">SerialPreference</span><span class="p">(</span>
+                    <span class="n">port</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">DEFAULT_PORT</span><span class="p">,</span> <span class="n">baud</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">DEFAULT_BAUD</span>
+                <span class="p">)</span>
+
+            <span class="n">raw_port</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s1">'port'</span><span class="p">])</span>
+            <span class="n">raw_baud</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">payload</span><span class="p">[</span><span class="s1">'baud'</span><span class="p">])</span>
+            <span class="k">return</span> <span class="n">SerialPreference</span><span class="p">(</span><span class="n">port</span><span class="o">=</span><span class="n">raw_port</span><span class="p">,</span> <span class="n">baud</span><span class="o">=</span><span class="n">raw_baud</span><span class="p">)</span>
+
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">SerialPreference</span><span class="p">(</span>
+                <span class="n">port</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">DEFAULT_PORT</span><span class="p">,</span> <span class="n">baud</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">DEFAULT_BAUD</span>
+            <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="SerialPreferenceRepository.save_preference">
+<a class="viewcode-back" href="../../../../../scarajectory.infrastructure.preferences.serial.repository.html#scarajectory.infrastructure.preferences.serial.repository.SerialPreferenceRepository.save_preference">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">save_preference</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">preference</span><span class="p">:</span> <span class="n">SerialPreference</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">            Persists active serial connection preference to storage using configuration storer.</span>
+
+<span class="sd">            :param preference: SerialPreference instance to persist.</span>
+<span class="sd">            :return: True if persisted successfully, False otherwise.</span>
+<span class="sd">        '''</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">preference</span><span class="o">.</span><span class="n">port</span> <span class="ow">or</span> <span class="n">preference</span><span class="o">.</span><span class="n">port</span> <span class="o">==</span> <span class="s1">'Virtual / None'</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span>
+
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_config_file</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_config_file</span><span class="o">.</span><span class="n">touch</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_storer</span><span class="o">.</span><span class="n">store</span><span class="p">(</span>
+                <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_config_file</span><span class="p">),</span>
+                <span class="p">{</span><span class="s1">'port'</span><span class="p">:</span> <span class="n">preference</span><span class="o">.</span><span class="n">port</span><span class="p">,</span> <span class="s1">'baud'</span><span class="p">:</span> <span class="n">preference</span><span class="o">.</span><span class="n">baud</span><span class="p">}</span>
+            <span class="p">)</span>
+            <span class="k">return</span> <span class="kc">True</span>
+
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">False</span></div>
+
+
+<div class="viewcode-block" id="SerialPreferenceRepository.get_version">
+<a class="viewcode-back" href="../../../../../scarajectory.infrastructure.preferences.serial.repository.html#scarajectory.infrastructure.preferences.serial.repository.SerialPreferenceRepository.get_version">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_version</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">            Returns repository module semantic version string.</span>
+
+<span class="sd">            :return: Semantic version string (__version__).</span>
+<span class="sd">            :exceptions: None.</span>
+<span class="sd">        '''</span>
+        <span class="k">return</span> <span class="n">__version__</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">            Returns formatted string representation of repository state.</span>
+
+<span class="sd">            :return: Formatted string representing repository properties.</span>
+<span class="sd">        '''</span>
+        <span class="k">return</span> <span class="n">to_str</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
+
+</pre></div>
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../../../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../../../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../../../../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../../../../index.html">scarajectory 1.0.4 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../../../index.html" >Module code</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">scarajectory.infrastructure.preferences.serial.repository</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2027, Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

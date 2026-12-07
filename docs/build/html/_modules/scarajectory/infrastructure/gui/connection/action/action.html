@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>scarajectory.infrastructure.gui.connection.action.action &#8212; scarajectory 1.0.4 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/classic.css?v=514cf933" />
+    
+    <script src="../../../../../../_static/documentation_options.js?v=71272d9f"></script>
+    <script src="../../../../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../../../../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../../../../../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../../../../../index.html">scarajectory 1.0.4 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../../../../index.html" accesskey="U">Module code</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">scarajectory.infrastructure.gui.connection.action.action</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <h1>Source code for scarajectory.infrastructure.gui.connection.action.action</h1><div class="highlight"><pre>
+<span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
+
+<span class="sd">'''</span>
+<span class="sd">Module</span>
+<span class="sd">    action.py</span>
+<span class="sd">Copyright</span>
+<span class="sd">    Copyright (C) 2027 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
+<span class="sd">    scarajectory is free software: you can redistribute it and/or modify it</span>
+<span class="sd">    under the terms of the GNU General Public License as published by the</span>
+<span class="sd">    Free Software Foundation, either version 3 of the License, or</span>
+<span class="sd">    (at your option) any later version.</span>
+<span class="sd">    scarajectory is distributed in the hope that it will be useful, but</span>
+<span class="sd">    WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="sd">    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</span>
+<span class="sd">    See the GNU General Public License for more details.</span>
+<span class="sd">    You should have received a copy of the GNU General Public License along</span>
+<span class="sd">    with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span class="sd">Info</span>
+<span class="sd">    Connection toggle button action component.</span>
+<span class="sd">'''</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">tkinter</span><span class="w"> </span><span class="kn">import</span> <span class="n">LEFT</span><span class="p">,</span> <span class="n">Widget</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tkinter.ttk</span><span class="w"> </span><span class="kn">import</span> <span class="n">Button</span><span class="p">,</span> <span class="n">Frame</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">Final</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">scarajectory.infrastructure.gui.connection.action.idelegate</span><span class="w"> </span><span class="kn">import</span> <span class="n">IPortConnectionDelegate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scarajectory.infrastructure.gui.connection.selector.iselector</span><span class="w"> </span><span class="kn">import</span> <span class="n">IPortSelector</span>
+
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2027, https://vroncevic.github.io/scarajectory'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/scarajectory/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'1.0.4'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Updated'</span>
+
+
+<div class="viewcode-block" id="PortConnectionAction">
+<a class="viewcode-back" href="../../../../../../scarajectory.infrastructure.gui.connection.action.action.html#scarajectory.infrastructure.gui.connection.action.action.PortConnectionAction">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PortConnectionAction</span><span class="p">(</span><span class="n">Frame</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">        Connect and disconnect action button component.</span>
+
+<span class="sd">        It defines:</span>
+
+<span class="sd">            :attributes:</span>
+<span class="sd">                | STYLE_CONNECTED - Button style class when connected.</span>
+<span class="sd">                | STYLE_DISCONNECTED - Button style class when disconnected.</span>
+<span class="sd">                | TEXT_CONNECTED - Button label text when connected.</span>
+<span class="sd">                | TEXT_DISCONNECTED - Button label text when disconnected.</span>
+<span class="sd">                | _btn_connect - Connect and disconnect action toggle button.</span>
+<span class="sd">                | _connection_delegate - Action delegate handling port connection toggle.</span>
+<span class="sd">                | _selector - Injected port selector interface.</span>
+<span class="sd">            :methods:</span>
+<span class="sd">                | __init__ - Initializes the connection action button.</span>
+<span class="sd">                | on_toggle_connect - Handles click event on connection toggle button.</span>
+<span class="sd">                | set_connected_state - Updates button styling and label according to state.</span>
+<span class="sd">                | connect_button_text - Returns text of connection toggle button.</span>
+<span class="sd">    '''</span>
+
+    <span class="n">STYLE_CONNECTED</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'Danger.TButton'</span>
+    <span class="n">STYLE_DISCONNECTED</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'Accent.TButton'</span>
+    <span class="n">TEXT_CONNECTED</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'Disconnect'</span>
+    <span class="n">TEXT_DISCONNECTED</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'Connect'</span>
+
+    <span class="n">_btn_connect</span><span class="p">:</span> <span class="n">Button</span>
+    <span class="n">_connection_delegate</span><span class="p">:</span> <span class="n">IPortConnectionDelegate</span>
+    <span class="n">_selector</span><span class="p">:</span> <span class="n">IPortSelector</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">parent</span><span class="p">:</span> <span class="n">Widget</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">connection_delegate</span><span class="p">:</span> <span class="n">IPortConnectionDelegate</span><span class="p">,</span>
+        <span class="n">selector</span><span class="p">:</span> <span class="n">IPortSelector</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">            Initializes the connection action button.</span>
+
+<span class="sd">            :param parent: Parent container widget.</span>
+<span class="sd">            :param connection_delegate: Action delegate handling port connection toggle.</span>
+<span class="sd">            :param selector: Injected IPortSelector collaborator.</span>
+<span class="sd">            :exceptions: None.</span>
+<span class="sd">        '''</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">parent</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_connection_delegate</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">IPortConnectionDelegate</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">connection_delegate</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_selector</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">IPortSelector</span><span class="p">]</span> <span class="o">=</span> <span class="n">selector</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_btn_connect</span> <span class="o">=</span> <span class="n">Button</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span>
+            <span class="n">text</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">TEXT_DISCONNECTED</span><span class="p">,</span>
+            <span class="n">style</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">STYLE_DISCONNECTED</span><span class="p">,</span>
+            <span class="n">command</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">on_toggle_connect</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_btn_connect</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="n">side</span><span class="o">=</span><span class="n">LEFT</span><span class="p">,</span> <span class="n">padx</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+
+<div class="viewcode-block" id="PortConnectionAction.on_toggle_connect">
+<a class="viewcode-back" href="../../../../../../scarajectory.infrastructure.gui.connection.action.action.html#scarajectory.infrastructure.gui.connection.action.action.PortConnectionAction.on_toggle_connect">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">on_toggle_connect</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">            Handles click event on connection toggle button.</span>
+
+<span class="sd">            :exceptions: None.</span>
+<span class="sd">        '''</span>
+        <span class="n">port</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_selector</span><span class="o">.</span><span class="n">get_selected_port</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_connection_delegate</span><span class="o">.</span><span class="n">toggle_connection</span><span class="p">(</span><span class="n">port</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_connected_state</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_connection_delegate</span><span class="o">.</span><span class="n">is_connected</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="PortConnectionAction.set_connected_state">
+<a class="viewcode-back" href="../../../../../../scarajectory.infrastructure.gui.connection.action.action.html#scarajectory.infrastructure.gui.connection.action.action.PortConnectionAction.set_connected_state">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_connected_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">connected</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">            Updates button styling and label according to connection status.</span>
+
+<span class="sd">            :param connected: True if connected, False if disconnected.</span>
+<span class="sd">            :exceptions: None.</span>
+<span class="sd">        '''</span>
+        <span class="k">if</span> <span class="n">connected</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_selector</span><span class="o">.</span><span class="n">save_preference</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_btn_connect</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span>
+                <span class="n">text</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">TEXT_CONNECTED</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">STYLE_CONNECTED</span>
+            <span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_btn_connect</span><span class="o">.</span><span class="n">configure</span><span class="p">(</span>
+                <span class="n">text</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">TEXT_DISCONNECTED</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">STYLE_DISCONNECTED</span>
+            <span class="p">)</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">connect_button_text</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">            Returns text of connection toggle button.</span>
+
+<span class="sd">            :return: String button text.</span>
+<span class="sd">            :exceptions: None.</span>
+<span class="sd">        '''</span>
+        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_btn_connect</span><span class="p">[</span><span class="s1">'text'</span><span class="p">])</span></div>
+
+</pre></div>
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../../../../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../../../../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../../../../../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../../../../../index.html">scarajectory 1.0.4 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../../../../index.html" >Module code</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">scarajectory.infrastructure.gui.connection.action.action</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2027, Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

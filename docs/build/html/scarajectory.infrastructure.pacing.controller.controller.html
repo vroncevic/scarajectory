@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>scarajectory.infrastructure.pacing.controller.controller module &#8212; scarajectory 1.0.4 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/classic.css?v=514cf933" />
+    
+    <script src="_static/documentation_options.js?v=71272d9f"></script>
+    <script src="_static/doctools.js?v=888ff710"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="scarajectory.infrastructure.pacing.controller.dependencies module" href="scarajectory.infrastructure.pacing.controller.dependencies.html" />
+    <link rel="prev" title="scarajectory.infrastructure.pacing.controller package" href="scarajectory.infrastructure.pacing.controller.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.infrastructure.pacing.controller.dependencies.html" title="scarajectory.infrastructure.pacing.controller.dependencies module"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.infrastructure.pacing.controller.html" title="scarajectory.infrastructure.pacing.controller package"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">scarajectory 1.0.4 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" >scarajectory</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="scarajectory.html" >scarajectory package</a> &#187;</li>
+          <li class="nav-item nav-item-3"><a href="scarajectory.infrastructure.html" >scarajectory.infrastructure package</a> &#187;</li>
+          <li class="nav-item nav-item-4"><a href="scarajectory.infrastructure.pacing.html" >scarajectory.infrastructure.pacing package</a> &#187;</li>
+          <li class="nav-item nav-item-5"><a href="scarajectory.infrastructure.pacing.controller.html" accesskey="U">scarajectory.infrastructure.pacing.controller package</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">scarajectory.infrastructure.pacing.controller.controller module</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="module-scarajectory.infrastructure.pacing.controller.controller">
+<span id="scarajectory-infrastructure-pacing-controller-controller-module"></span><h1>scarajectory.infrastructure.pacing.controller.controller module<a class="headerlink" href="#module-scarajectory.infrastructure.pacing.controller.controller" title="Link to this heading">¶</a></h1>
+<dl class="simple">
+<dt>Module</dt><dd><p>controller.py</p>
+</dd>
+<dt>Copyright</dt><dd><p>Copyright (C) 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+scarajectory is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the
+Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+scarajectory is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See the GNU General Public License for more details.
+You should have received a copy of the GNU General Public License along
+with this program. If not, see &lt;<a class="reference external" href="http://www.gnu.org/licenses/">http://www.gnu.org/licenses/</a>&gt;.</p>
+</dd>
+<dt>Info</dt><dd><p>Manages microcontroller queue pacing, window occupancy, and binary response decoding.</p>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.pacing.controller.controller.FlowPacingController">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">scarajectory.infrastructure.pacing.controller.controller.</span></span><span class="sig-name descname"><span class="pre">FlowPacingController</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dependencies</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="scarajectory.infrastructure.pacing.controller.dependencies.html#scarajectory.infrastructure.pacing.controller.dependencies.ControllerDependencies" title="scarajectory.infrastructure.pacing.controller.dependencies.ControllerDependencies"><span class="pre">ControllerDependencies</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/scarajectory/infrastructure/pacing/controller/controller.html#FlowPacingController"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.pacing.controller.controller.FlowPacingController" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Manages microcontroller queue pacing, window occupancy, and binary response decoding.</p>
+<p>It defines:</p>
+<blockquote>
+<div><dl class="field-list">
+<dt class="field-odd">attributes<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="line-block">
+<div class="line">capacity - Maximum allowed queue depth before throttling.</div>
+<div class="line">_flow_window - Flow control window tracking slot capacity.</div>
+<div class="line">_flow_barrier_coordinator - Injected IFlowBarrierCoordinator managing gating.</div>
+</div>
+</dd>
+<dt class="field-even">methods<span class="colon">:</span></dt>
+<dd class="field-even"><div class="line-block">
+<div class="line">__init__ - Initializes pacing controller with injected dependencies.</div>
+<div class="line">can_send - Checks whether next packet or command is permitted to be transmitted.</div>
+<div class="line">handle_binary_ack - Updates queue depth from firmware ACK free slot count.</div>
+<div class="line">handle_binary_move_event - Updates progress from firmware move event.</div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.pacing.controller.controller.FlowPacingController._flow_barrier_coordinator">
+<span class="sig-name descname"><span class="pre">_flow_barrier_coordinator</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="scarajectory.infrastructure.pacing.coordinator.icoordinator.html#scarajectory.infrastructure.pacing.coordinator.icoordinator.IFlowBarrierCoordinator" title="scarajectory.infrastructure.pacing.coordinator.icoordinator.IFlowBarrierCoordinator"><span class="pre">IFlowBarrierCoordinator</span></a></em><a class="headerlink" href="#scarajectory.infrastructure.pacing.controller.controller.FlowPacingController._flow_barrier_coordinator" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.pacing.controller.controller.FlowPacingController._flow_window">
+<span class="sig-name descname"><span class="pre">_flow_window</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">FlowWindow</span></em><a class="headerlink" href="#scarajectory.infrastructure.pacing.controller.controller.FlowPacingController._flow_window" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.pacing.controller.controller.FlowPacingController.can_send">
+<span class="sig-name descname"><span class="pre">can_send</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">session</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="scarajectory.core.model.streaming.session.html#scarajectory.core.model.streaming.session.StreamSession" title="scarajectory.core.model.streaming.session.StreamSession"><span class="pre">StreamSession</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">is_command</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/scarajectory/infrastructure/pacing/controller/controller.html#FlowPacingController.can_send"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.pacing.controller.controller.FlowPacingController.can_send" title="Link to this definition">¶</a></dt>
+<dd><p>Checks whether next packet or command is permitted to be transmitted.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>session</strong> – Active StreamSession model.</p></li>
+<li><p><strong>is_command</strong> – True if next item is a synchronous command (default False).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if transmission is allowed, False otherwise.</p>
+</dd>
+<dt class="field-odd">Exceptions<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.pacing.controller.controller.FlowPacingController.capacity">
+<span class="sig-name descname"><span class="pre">capacity</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span></em><a class="headerlink" href="#scarajectory.infrastructure.pacing.controller.controller.FlowPacingController.capacity" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.pacing.controller.controller.FlowPacingController.handle_binary_ack">
+<span class="sig-name descname"><span class="pre">handle_binary_ack</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">session</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="scarajectory.core.model.streaming.session.html#scarajectory.core.model.streaming.session.StreamSession" title="scarajectory.core.model.streaming.session.StreamSession"><span class="pre">StreamSession</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">free_slots</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/scarajectory/infrastructure/pacing/controller/controller.html#FlowPacingController.handle_binary_ack"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.pacing.controller.controller.FlowPacingController.handle_binary_ack" title="Link to this definition">¶</a></dt>
+<dd><p>Updates queue depth from firmware ACK free slot count.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>session</strong> – Active StreamSession instance.</p></li>
+<li><p><strong>free_slots</strong> – Number of free ring-buffer slots reported by MCU.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Exceptions<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.pacing.controller.controller.FlowPacingController.handle_binary_move_event">
+<span class="sig-name descname"><span class="pre">handle_binary_move_event</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">session</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="scarajectory.core.model.streaming.session.html#scarajectory.core.model.streaming.session.StreamSession" title="scarajectory.core.model.streaming.session.StreamSession"><span class="pre">StreamSession</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">event_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/scarajectory/infrastructure/pacing/controller/controller.html#FlowPacingController.handle_binary_move_event"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.pacing.controller.controller.FlowPacingController.handle_binary_move_event" title="Link to this definition">¶</a></dt>
+<dd><p>Updates progress from firmware move event.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>session</strong> – Active StreamSession instance.</p></li>
+<li><p><strong>event_type</strong> – 1=START, 2=DONE, 3=FAILED.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Exceptions<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">scarajectory.infrastructure.pacing.controller.controller module</a><ul>
+<li><a class="reference internal" href="#scarajectory.infrastructure.pacing.controller.controller.FlowPacingController"><code class="docutils literal notranslate"><span class="pre">FlowPacingController</span></code></a><ul>
+<li><a class="reference internal" href="#scarajectory.infrastructure.pacing.controller.controller.FlowPacingController._flow_barrier_coordinator"><code class="docutils literal notranslate"><span class="pre">FlowPacingController._flow_barrier_coordinator</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.pacing.controller.controller.FlowPacingController._flow_window"><code class="docutils literal notranslate"><span class="pre">FlowPacingController._flow_window</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.pacing.controller.controller.FlowPacingController.can_send"><code class="docutils literal notranslate"><span class="pre">FlowPacingController.can_send()</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.pacing.controller.controller.FlowPacingController.capacity"><code class="docutils literal notranslate"><span class="pre">FlowPacingController.capacity</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.pacing.controller.controller.FlowPacingController.handle_binary_ack"><code class="docutils literal notranslate"><span class="pre">FlowPacingController.handle_binary_ack()</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.pacing.controller.controller.FlowPacingController.handle_binary_move_event"><code class="docutils literal notranslate"><span class="pre">FlowPacingController.handle_binary_move_event()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="scarajectory.infrastructure.pacing.controller.html"
+                          title="previous chapter">scarajectory.infrastructure.pacing.controller package</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="scarajectory.infrastructure.pacing.controller.dependencies.html"
+                          title="next chapter">scarajectory.infrastructure.pacing.controller.dependencies module</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/scarajectory.infrastructure.pacing.controller.controller.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.infrastructure.pacing.controller.dependencies.html" title="scarajectory.infrastructure.pacing.controller.dependencies module"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.infrastructure.pacing.controller.html" title="scarajectory.infrastructure.pacing.controller package"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">scarajectory 1.0.4 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" >scarajectory</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="scarajectory.html" >scarajectory package</a> &#187;</li>
+          <li class="nav-item nav-item-3"><a href="scarajectory.infrastructure.html" >scarajectory.infrastructure package</a> &#187;</li>
+          <li class="nav-item nav-item-4"><a href="scarajectory.infrastructure.pacing.html" >scarajectory.infrastructure.pacing package</a> &#187;</li>
+          <li class="nav-item nav-item-5"><a href="scarajectory.infrastructure.pacing.controller.html" >scarajectory.infrastructure.pacing.controller package</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">scarajectory.infrastructure.pacing.controller.controller module</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2027, Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

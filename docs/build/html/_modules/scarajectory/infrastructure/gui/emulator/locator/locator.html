@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>scarajectory.infrastructure.gui.emulator.locator.locator &#8212; scarajectory 1.0.4 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../../../../_static/classic.css?v=514cf933" />
+    
+    <script src="../../../../../../_static/documentation_options.js?v=71272d9f"></script>
+    <script src="../../../../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    
+    <link rel="index" title="Index" href="../../../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../../../search.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../../../../../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../../../../../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../../../../../index.html">scarajectory 1.0.4 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../../../../index.html" accesskey="U">Module code</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">scarajectory.infrastructure.gui.emulator.locator.locator</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <h1>Source code for scarajectory.infrastructure.gui.emulator.locator.locator</h1><div class="highlight"><pre>
+<span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
+
+<span class="sd">'''</span>
+<span class="sd">Module</span>
+<span class="sd">    locator.py</span>
+<span class="sd">Copyright</span>
+<span class="sd">    Copyright (C) 2027 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
+<span class="sd">    scarajectory is free software: you can redistribute it and/or modify it</span>
+<span class="sd">    under the terms of the GNU General Public License as published by the</span>
+<span class="sd">    Free Software Foundation, either version 3 of the License, or</span>
+<span class="sd">    (at your option) any later version.</span>
+<span class="sd">    scarajectory is distributed in the hope that it will be useful, but</span>
+<span class="sd">    WITHOUT ANY WARRANTY; without even the implied warranty of</span>
+<span class="sd">    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</span>
+<span class="sd">    See the GNU General Public License for more details.</span>
+<span class="sd">    You should have received a copy of the GNU General Public License along</span>
+<span class="sd">    with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
+<span class="sd">Info</span>
+<span class="sd">    Discovers, validates, and builds execution commands for SCARAEmu emulator target.</span>
+<span class="sd">'''</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">json</span><span class="w"> </span><span class="kn">import</span> <span class="n">loads</span> <span class="k">as</span> <span class="n">json_loads</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">os</span><span class="w"> </span><span class="kn">import</span> <span class="n">environ</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">os.path</span><span class="w"> </span><span class="kn">import</span> <span class="n">abspath</span><span class="p">,</span> <span class="n">dirname</span><span class="p">,</span> <span class="n">exists</span><span class="p">,</span> <span class="n">isdir</span><span class="p">,</span> <span class="n">isfile</span><span class="p">,</span> <span class="n">join</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shutil</span><span class="w"> </span><span class="kn">import</span> <span class="n">which</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sys</span><span class="w"> </span><span class="kn">import</span> <span class="n">executable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassVar</span>
+
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2027, https://vroncevic.github.io/scarajectory'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/scarajectory/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'1.0.4'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Updated'</span>
+
+
+<div class="viewcode-block" id="EmulatorLocator">
+<a class="viewcode-back" href="../../../../../../scarajectory.infrastructure.gui.emulator.locator.locator.html#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">EmulatorLocator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">'''</span>
+<span class="sd">        Discovers, validates, and builds execution commands for SCARAEmu emulator target.</span>
+
+<span class="sd">        It defines:</span>
+
+<span class="sd">            :constants:</span>
+<span class="sd">                | TARGET_BINARY - Identifier for binary executable execution target.</span>
+<span class="sd">                | TARGET_SCRIPT - Identifier for Python script execution target.</span>
+<span class="sd">                | TARGET_NONE - Identifier when no valid execution target is found.</span>
+<span class="sd">                | ENV_TOOL_PATH - Environment variable key specifying tool path.</span>
+<span class="sd">                | ENV_MAIN_MODULE - Environment variable key specifying main module name.</span>
+<span class="sd">                | ENV_PYTHONPATH - Environment variable key for Python search path.</span>
+<span class="sd">                | CONFIG_KEY_TOOL_PATH - Configuration key for tool path in settings JSON.</span>
+<span class="sd">                | CONFIG_KEY_MAIN_MODULE - Configuration key for main module in settings JSON.</span>
+<span class="sd">                | DEFAULT_MAIN_MODULE - Default main entry script filename.</span>
+<span class="sd">                | EXECUTABLE_NAME - Standard console script executable name.</span>
+<span class="sd">                | COMMAND_EMULATOR - SCARAEmu CLI sub-command name.</span>
+<span class="sd">                | OPTION_FILE - SCARAEmu CLI trajectory file option flag.</span>
+<span class="sd">                | PYTHON_EXT - Python source file extension.</span>
+<span class="sd">                | USER_CONFIG_DIR - Per-user dot-directory name under user home.</span>
+<span class="sd">                | CONFIG_FILE_NAME - Default configuration file name.</span>
+<span class="sd">                | FILE_READ_MODE - File reading mode string.</span>
+<span class="sd">                | CONFIG_ENCODING - Text encoding for configuration JSON file.</span>
+<span class="sd">                | DEV_REL_PARTS - Relative path components to adjacent dev tool repository.</span>
+<span class="sd">                | DEFAULT_CONFIG_PATH - Default absolute path to scaraemu.json configuration.</span>
+<span class="sd">            :attributes:</span>
+<span class="sd">                | _config_path - Path to scaraemu.json configuration file.</span>
+<span class="sd">            :methods:</span>
+<span class="sd">                | __init__ - Initializes EmulatorLocator with configuration path.</span>
+<span class="sd">                | resolve_target - Resolves target type and path across environment, config, PATH, and dev fallback.</span>
+<span class="sd">                | is_available - Checks if external emulator executable or script is available.</span>
+<span class="sd">                | build_command - Builds executable command list for spawning emulator process.</span>
+<span class="sd">                | build_environment - Builds environment dictionary for external process.</span>
+<span class="sd">                | get_version - Returns locator version string.</span>
+<span class="sd">    '''</span>
+
+    <span class="n">TARGET_BINARY</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'binary'</span>
+    <span class="n">TARGET_SCRIPT</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'script'</span>
+    <span class="n">TARGET_NONE</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'none'</span>
+
+    <span class="n">ENV_TOOL_PATH</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'SCARAEMU_PATH'</span>
+    <span class="n">ENV_MAIN_MODULE</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'SCARAEMU_MAIN'</span>
+    <span class="n">ENV_PYTHONPATH</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'PYTHONPATH'</span>
+
+    <span class="n">CONFIG_KEY_TOOL_PATH</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'tool_path'</span>
+    <span class="n">CONFIG_KEY_MAIN_MODULE</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'main_module'</span>
+    <span class="n">DEFAULT_MAIN_MODULE</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'main.py'</span>
+    <span class="n">EXECUTABLE_NAME</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'scaraemu'</span>
+    <span class="n">COMMAND_EMULATOR</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'emulator'</span>
+    <span class="n">OPTION_FILE</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'--file'</span>
+    <span class="n">PYTHON_EXT</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'.py'</span>
+
+    <span class="n">USER_CONFIG_DIR</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'.scarajectory'</span>
+    <span class="n">CONFIG_FILE_NAME</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'scaraemu.json'</span>
+    <span class="n">FILE_READ_MODE</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'r'</span>
+    <span class="n">CONFIG_ENCODING</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'utf-8'</span>
+
+    <span class="n">DEV_REL_PARTS</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="s1">'scaraemu'</span><span class="p">,</span> <span class="s1">'github'</span><span class="p">,</span> <span class="s1">'scaraemu'</span>
+    <span class="p">)</span>
+
+    <span class="n">DEFAULT_CONFIG_PATH</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">join</span><span class="p">(</span>
+        <span class="n">dirname</span><span class="p">(</span><span class="n">dirname</span><span class="p">(</span><span class="n">dirname</span><span class="p">(</span><span class="n">dirname</span><span class="p">(</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))))),</span>
+        <span class="s1">'config'</span><span class="p">,</span>
+        <span class="s1">'scaraemu.json'</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">_config_path</span><span class="p">:</span> <span class="nb">str</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">config_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">            Initializes EmulatorLocator with configuration path.</span>
+
+<span class="sd">            :param config_path: Path to scaraemu.json configuration file.</span>
+<span class="sd">            :exceptions: None.</span>
+<span class="sd">        '''</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_config_path</span> <span class="o">=</span> <span class="n">config_path</span>
+
+<div class="viewcode-block" id="EmulatorLocator.resolve_target">
+<a class="viewcode-back" href="../../../../../../scarajectory.infrastructure.gui.emulator.locator.locator.html#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.resolve_target">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">resolve_target</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">            Resolves target type and path across environment, config, PATH, and dev fallback.</span>
+
+<span class="sd">            :return: Tuple of target type (binary, script, or none) and target path string.</span>
+<span class="sd">            :exceptions: None.</span>
+<span class="sd">        '''</span>
+        <span class="n">target_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">TARGET_NONE</span>
+        <span class="n">target_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">''</span>
+
+        <span class="n">env_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ENV_TOOL_PATH</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">env_path</span> <span class="ow">and</span> <span class="n">isdir</span><span class="p">(</span><span class="n">env_path</span><span class="p">)</span> <span class="ow">and</span> <span class="n">isfile</span><span class="p">(</span><span class="n">join</span><span class="p">(</span><span class="n">env_path</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">DEFAULT_MAIN_MODULE</span><span class="p">)):</span>
+            <span class="n">target_type</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">TARGET_SCRIPT</span>
+            <span class="n">target_path</span> <span class="o">=</span> <span class="n">join</span><span class="p">(</span><span class="n">env_path</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">DEFAULT_MAIN_MODULE</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">env_path</span> <span class="ow">and</span> <span class="n">isfile</span><span class="p">(</span><span class="n">env_path</span><span class="p">):</span>
+            <span class="n">target_type</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">TARGET_SCRIPT</span> <span class="k">if</span> <span class="n">env_path</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">PYTHON_EXT</span><span class="p">)</span>
+                <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">TARGET_BINARY</span>
+            <span class="p">)</span>
+            <span class="n">target_path</span> <span class="o">=</span> <span class="n">env_path</span>
+
+        <span class="k">if</span> <span class="n">target_type</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">TARGET_NONE</span><span class="p">:</span>
+            <span class="n">user_cfg</span> <span class="o">=</span> <span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()),</span> <span class="bp">self</span><span class="o">.</span><span class="n">USER_CONFIG_DIR</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">CONFIG_FILE_NAME</span><span class="p">)</span>
+            <span class="n">cfg_path</span> <span class="o">=</span> <span class="n">user_cfg</span> <span class="k">if</span> <span class="n">exists</span><span class="p">(</span><span class="n">user_cfg</span><span class="p">)</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_config_path</span>
+            <span class="k">if</span> <span class="n">exists</span><span class="p">(</span><span class="n">cfg_path</span><span class="p">):</span>
+                <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">cfg_path</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">FILE_READ_MODE</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">CONFIG_ENCODING</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+                    <span class="n">raw_cfg</span> <span class="o">=</span> <span class="n">json_loads</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw_cfg</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+                    <span class="n">cfg_tool</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">raw_cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">CONFIG_KEY_TOOL_PATH</span><span class="p">,</span> <span class="s1">''</span><span class="p">))</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+                    <span class="n">cfg_main</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">raw_cfg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">CONFIG_KEY_MAIN_MODULE</span><span class="p">,</span> <span class="s1">''</span><span class="p">))</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">DEFAULT_MAIN_MODULE</span>
+                    <span class="k">if</span> <span class="n">cfg_tool</span> <span class="ow">and</span> <span class="n">isdir</span><span class="p">(</span><span class="n">cfg_tool</span><span class="p">)</span> <span class="ow">and</span> <span class="n">isfile</span><span class="p">(</span><span class="n">join</span><span class="p">(</span><span class="n">cfg_tool</span><span class="p">,</span> <span class="n">cfg_main</span><span class="p">)):</span>
+                        <span class="n">target_type</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">TARGET_SCRIPT</span>
+                        <span class="n">target_path</span> <span class="o">=</span> <span class="n">join</span><span class="p">(</span><span class="n">cfg_tool</span><span class="p">,</span> <span class="n">cfg_main</span><span class="p">)</span>
+                    <span class="k">elif</span> <span class="n">cfg_tool</span> <span class="ow">and</span> <span class="n">isfile</span><span class="p">(</span><span class="n">cfg_tool</span><span class="p">):</span>
+                        <span class="n">target_type</span> <span class="o">=</span> <span class="p">(</span>
+                            <span class="bp">self</span><span class="o">.</span><span class="n">TARGET_SCRIPT</span> <span class="k">if</span> <span class="n">cfg_tool</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">PYTHON_EXT</span><span class="p">)</span>
+                            <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">TARGET_BINARY</span>
+                        <span class="p">)</span>
+                        <span class="n">target_path</span> <span class="o">=</span> <span class="n">cfg_tool</span>
+
+        <span class="k">if</span> <span class="n">target_type</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">TARGET_NONE</span><span class="p">:</span>
+            <span class="n">system_bin</span> <span class="o">=</span> <span class="n">which</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">EXECUTABLE_NAME</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">system_bin</span><span class="p">:</span>
+                <span class="n">target_type</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">TARGET_BINARY</span>
+                <span class="n">target_path</span> <span class="o">=</span> <span class="n">system_bin</span>
+
+        <span class="k">if</span> <span class="n">target_type</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">TARGET_NONE</span><span class="p">:</span>
+            <span class="n">ancestor</span> <span class="o">=</span> <span class="n">dirname</span><span class="p">(</span><span class="n">dirname</span><span class="p">(</span><span class="n">dirname</span><span class="p">(</span><span class="n">dirname</span><span class="p">(</span><span class="n">dirname</span><span class="p">(</span><span class="n">dirname</span><span class="p">(</span><span class="n">dirname</span><span class="p">(</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))))))))</span>
+            <span class="n">dev_candidate</span> <span class="o">=</span> <span class="n">join</span><span class="p">(</span><span class="n">ancestor</span><span class="p">,</span> <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">DEV_REL_PARTS</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">DEFAULT_MAIN_MODULE</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">isfile</span><span class="p">(</span><span class="n">dev_candidate</span><span class="p">):</span>
+                <span class="n">target_type</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">TARGET_SCRIPT</span>
+                <span class="n">target_path</span> <span class="o">=</span> <span class="n">dev_candidate</span>
+
+        <span class="k">return</span> <span class="n">target_type</span><span class="p">,</span> <span class="n">target_path</span></div>
+
+
+<div class="viewcode-block" id="EmulatorLocator.is_available">
+<a class="viewcode-back" href="../../../../../../scarajectory.infrastructure.gui.emulator.locator.locator.html#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.is_available">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_available</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">            Checks if external emulator executable or script is available.</span>
+
+<span class="sd">            :return: True if available, False otherwise.</span>
+<span class="sd">            :exceptions: None.</span>
+<span class="sd">        '''</span>
+        <span class="n">target_type</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">resolve_target</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">target_type</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">TARGET_NONE</span></div>
+
+
+<div class="viewcode-block" id="EmulatorLocator.build_command">
+<a class="viewcode-back" href="../../../../../../scarajectory.infrastructure.gui.emulator.locator.locator.html#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.build_command">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">build_command</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">file_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">            Builds executable command list for spawning emulator process.</span>
+
+<span class="sd">            :param file_path: Path to trajectory plan file to preview.</span>
+<span class="sd">            :return: Subprocess command arguments list.</span>
+<span class="sd">            :exceptions: None.</span>
+<span class="sd">        '''</span>
+        <span class="n">target_type</span><span class="p">,</span> <span class="n">target_path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">resolve_target</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">target_type</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">TARGET_BINARY</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[</span><span class="n">target_path</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">COMMAND_EMULATOR</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">OPTION_FILE</span><span class="p">,</span> <span class="n">file_path</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">target_type</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">TARGET_SCRIPT</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">[</span><span class="n">executable</span><span class="p">,</span> <span class="n">target_path</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">COMMAND_EMULATOR</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">OPTION_FILE</span><span class="p">,</span> <span class="n">file_path</span><span class="p">]</span>
+        <span class="k">return</span> <span class="p">[]</span></div>
+
+
+<div class="viewcode-block" id="EmulatorLocator.build_environment">
+<a class="viewcode-back" href="../../../../../../scarajectory.infrastructure.gui.emulator.locator.locator.html#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.build_environment">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">build_environment</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">            Builds environment dictionary for external process.</span>
+
+<span class="sd">            :return: Environment variables mapping.</span>
+<span class="sd">            :exceptions: None.</span>
+<span class="sd">        '''</span>
+        <span class="n">env</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">environ</span><span class="p">)</span>
+        <span class="n">target_type</span><span class="p">,</span> <span class="n">target_path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">resolve_target</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">target_type</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">TARGET_SCRIPT</span><span class="p">:</span>
+            <span class="n">script_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">dirname</span><span class="p">(</span><span class="n">target_path</span><span class="p">)</span>
+            <span class="n">existing</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ENV_PYTHONPATH</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+            <span class="n">env</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">ENV_PYTHONPATH</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">script_dir</span><span class="si">}</span><span class="s1">:</span><span class="si">{</span><span class="n">existing</span><span class="si">}</span><span class="s1">'</span> <span class="k">if</span> <span class="n">existing</span> <span class="k">else</span> <span class="n">script_dir</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">env</span></div>
+
+
+<div class="viewcode-block" id="EmulatorLocator.get_version">
+<a class="viewcode-back" href="../../../../../../scarajectory.infrastructure.gui.emulator.locator.locator.html#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.get_version">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_version</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
+<span class="sd">            Returns locator version string.</span>
+
+<span class="sd">            :return: Version string.</span>
+<span class="sd">            :exceptions: None.</span>
+<span class="sd">        '''</span>
+        <span class="k">return</span> <span class="n">__version__</span></div>
+</div>
+
+</pre></div>
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../../../../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../../../../../../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../../../../../../py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../../../../../../index.html">scarajectory 1.0.4 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="../../../../../index.html" >Module code</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">scarajectory.infrastructure.gui.emulator.locator.locator</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2027, Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

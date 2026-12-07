@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>scarajectory.infrastructure.gui.emulator.locator.locator module &#8212; scarajectory 1.0.4 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/classic.css?v=514cf933" />
+    
+    <script src="_static/documentation_options.js?v=71272d9f"></script>
+    <script src="_static/doctools.js?v=888ff710"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="scarajectory.infrastructure.gui.layout package" href="scarajectory.infrastructure.gui.layout.html" />
+    <link rel="prev" title="scarajectory.infrastructure.gui.emulator.locator.ilocator module" href="scarajectory.infrastructure.gui.emulator.locator.ilocator.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.infrastructure.gui.layout.html" title="scarajectory.infrastructure.gui.layout package"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.infrastructure.gui.emulator.locator.ilocator.html" title="scarajectory.infrastructure.gui.emulator.locator.ilocator module"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">scarajectory 1.0.4 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" >scarajectory</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="scarajectory.html" >scarajectory package</a> &#187;</li>
+          <li class="nav-item nav-item-3"><a href="scarajectory.infrastructure.html" >scarajectory.infrastructure package</a> &#187;</li>
+          <li class="nav-item nav-item-4"><a href="scarajectory.infrastructure.gui.html" >scarajectory.infrastructure.gui package</a> &#187;</li>
+          <li class="nav-item nav-item-5"><a href="scarajectory.infrastructure.gui.emulator.html" >scarajectory.infrastructure.gui.emulator package</a> &#187;</li>
+          <li class="nav-item nav-item-6"><a href="scarajectory.infrastructure.gui.emulator.locator.html" accesskey="U">scarajectory.infrastructure.gui.emulator.locator package</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">scarajectory.infrastructure.gui.emulator.locator.locator module</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="module-scarajectory.infrastructure.gui.emulator.locator.locator">
+<span id="scarajectory-infrastructure-gui-emulator-locator-locator-module"></span><h1>scarajectory.infrastructure.gui.emulator.locator.locator module<a class="headerlink" href="#module-scarajectory.infrastructure.gui.emulator.locator.locator" title="Link to this heading">¶</a></h1>
+<dl class="simple">
+<dt>Module</dt><dd><p>locator.py</p>
+</dd>
+<dt>Copyright</dt><dd><p>Copyright (C) 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+scarajectory is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the
+Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+scarajectory is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See the GNU General Public License for more details.
+You should have received a copy of the GNU General Public License along
+with this program. If not, see &lt;<a class="reference external" href="http://www.gnu.org/licenses/">http://www.gnu.org/licenses/</a>&gt;.</p>
+</dd>
+<dt>Info</dt><dd><p>Discovers, validates, and builds execution commands for SCARAEmu emulator target.</p>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">scarajectory.infrastructure.gui.emulator.locator.locator.</span></span><span class="sig-name descname"><span class="pre">EmulatorLocator</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/scarajectory/infrastructure/gui/emulator/locator/locator.html#EmulatorLocator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Discovers, validates, and builds execution commands for SCARAEmu emulator target.</p>
+<p>It defines:</p>
+<blockquote>
+<div><dl class="field-list">
+<dt class="field-odd">constants<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="line-block">
+<div class="line">TARGET_BINARY - Identifier for binary executable execution target.</div>
+<div class="line">TARGET_SCRIPT - Identifier for Python script execution target.</div>
+<div class="line">TARGET_NONE - Identifier when no valid execution target is found.</div>
+<div class="line">ENV_TOOL_PATH - Environment variable key specifying tool path.</div>
+<div class="line">ENV_MAIN_MODULE - Environment variable key specifying main module name.</div>
+<div class="line">ENV_PYTHONPATH - Environment variable key for Python search path.</div>
+<div class="line">CONFIG_KEY_TOOL_PATH - Configuration key for tool path in settings JSON.</div>
+<div class="line">CONFIG_KEY_MAIN_MODULE - Configuration key for main module in settings JSON.</div>
+<div class="line">DEFAULT_MAIN_MODULE - Default main entry script filename.</div>
+<div class="line">EXECUTABLE_NAME - Standard console script executable name.</div>
+<div class="line">COMMAND_EMULATOR - SCARAEmu CLI sub-command name.</div>
+<div class="line">OPTION_FILE - SCARAEmu CLI trajectory file option flag.</div>
+<div class="line">PYTHON_EXT - Python source file extension.</div>
+<div class="line">USER_CONFIG_DIR - Per-user dot-directory name under user home.</div>
+<div class="line">CONFIG_FILE_NAME - Default configuration file name.</div>
+<div class="line">FILE_READ_MODE - File reading mode string.</div>
+<div class="line">CONFIG_ENCODING - Text encoding for configuration JSON file.</div>
+<div class="line">DEV_REL_PARTS - Relative path components to adjacent dev tool repository.</div>
+<div class="line">DEFAULT_CONFIG_PATH - Default absolute path to scaraemu.json configuration.</div>
+</div>
+</dd>
+<dt class="field-even">attributes<span class="colon">:</span></dt>
+<dd class="field-even"><div class="line-block">
+<div class="line">_config_path - Path to scaraemu.json configuration file.</div>
+</div>
+</dd>
+<dt class="field-odd">methods<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="line-block">
+<div class="line">__init__ - Initializes EmulatorLocator with configuration path.</div>
+<div class="line">resolve_target - Resolves target type and path across environment, config, PATH, and dev fallback.</div>
+<div class="line">is_available - Checks if external emulator executable or script is available.</div>
+<div class="line">build_command - Builds executable command list for spawning emulator process.</div>
+<div class="line">build_environment - Builds environment dictionary for external process.</div>
+<div class="line">get_version - Returns locator version string.</div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.COMMAND_EMULATOR">
+<span class="sig-name descname"><span class="pre">COMMAND_EMULATOR</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'emulator'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.COMMAND_EMULATOR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.CONFIG_ENCODING">
+<span class="sig-name descname"><span class="pre">CONFIG_ENCODING</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'utf-8'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.CONFIG_ENCODING" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.CONFIG_FILE_NAME">
+<span class="sig-name descname"><span class="pre">CONFIG_FILE_NAME</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'scaraemu.json'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.CONFIG_FILE_NAME" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.CONFIG_KEY_MAIN_MODULE">
+<span class="sig-name descname"><span class="pre">CONFIG_KEY_MAIN_MODULE</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'main_module'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.CONFIG_KEY_MAIN_MODULE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.CONFIG_KEY_TOOL_PATH">
+<span class="sig-name descname"><span class="pre">CONFIG_KEY_TOOL_PATH</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'tool_path'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.CONFIG_KEY_TOOL_PATH" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.DEFAULT_CONFIG_PATH">
+<span class="sig-name descname"><span class="pre">DEFAULT_CONFIG_PATH</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'/data/dev/python/3_tools/scarajectory/github/scarajectory/scarajectory/infrastructure/config/scaraemu.json'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.DEFAULT_CONFIG_PATH" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.DEFAULT_MAIN_MODULE">
+<span class="sig-name descname"><span class="pre">DEFAULT_MAIN_MODULE</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'main.py'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.DEFAULT_MAIN_MODULE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.DEV_REL_PARTS">
+<span class="sig-name descname"><span class="pre">DEV_REL_PARTS</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('scaraemu',</span> <span class="pre">'github',</span> <span class="pre">'scaraemu')</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.DEV_REL_PARTS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.ENV_MAIN_MODULE">
+<span class="sig-name descname"><span class="pre">ENV_MAIN_MODULE</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'SCARAEMU_MAIN'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.ENV_MAIN_MODULE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.ENV_PYTHONPATH">
+<span class="sig-name descname"><span class="pre">ENV_PYTHONPATH</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'PYTHONPATH'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.ENV_PYTHONPATH" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.ENV_TOOL_PATH">
+<span class="sig-name descname"><span class="pre">ENV_TOOL_PATH</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'SCARAEMU_PATH'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.ENV_TOOL_PATH" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.EXECUTABLE_NAME">
+<span class="sig-name descname"><span class="pre">EXECUTABLE_NAME</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'scaraemu'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.EXECUTABLE_NAME" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.FILE_READ_MODE">
+<span class="sig-name descname"><span class="pre">FILE_READ_MODE</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'r'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.FILE_READ_MODE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.OPTION_FILE">
+<span class="sig-name descname"><span class="pre">OPTION_FILE</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'--file'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.OPTION_FILE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.PYTHON_EXT">
+<span class="sig-name descname"><span class="pre">PYTHON_EXT</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'.py'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.PYTHON_EXT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.TARGET_BINARY">
+<span class="sig-name descname"><span class="pre">TARGET_BINARY</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'binary'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.TARGET_BINARY" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.TARGET_NONE">
+<span class="sig-name descname"><span class="pre">TARGET_NONE</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'none'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.TARGET_NONE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.TARGET_SCRIPT">
+<span class="sig-name descname"><span class="pre">TARGET_SCRIPT</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'script'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.TARGET_SCRIPT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.USER_CONFIG_DIR">
+<span class="sig-name descname"><span class="pre">USER_CONFIG_DIR</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'.scarajectory'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.USER_CONFIG_DIR" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator._config_path">
+<span class="sig-name descname"><span class="pre">_config_path</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator._config_path" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.build_command">
+<span class="sig-name descname"><span class="pre">build_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/scarajectory/infrastructure/gui/emulator/locator/locator.html#EmulatorLocator.build_command"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.build_command" title="Link to this definition">¶</a></dt>
+<dd><p>Builds executable command list for spawning emulator process.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>file_path</strong> – Path to trajectory plan file to preview.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Subprocess command arguments list.</p>
+</dd>
+<dt class="field-odd">Exceptions<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.build_environment">
+<span class="sig-name descname"><span class="pre">build_environment</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/scarajectory/infrastructure/gui/emulator/locator/locator.html#EmulatorLocator.build_environment"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.build_environment" title="Link to this definition">¶</a></dt>
+<dd><p>Builds environment dictionary for external process.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Environment variables mapping.</p>
+</dd>
+<dt class="field-even">Exceptions<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.get_version">
+<span class="sig-name descname"><span class="pre">get_version</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/scarajectory/infrastructure/gui/emulator/locator/locator.html#EmulatorLocator.get_version"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.get_version" title="Link to this definition">¶</a></dt>
+<dd><p>Returns locator version string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Version string.</p>
+</dd>
+<dt class="field-even">Exceptions<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.is_available">
+<span class="sig-name descname"><span class="pre">is_available</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/scarajectory/infrastructure/gui/emulator/locator/locator.html#EmulatorLocator.is_available"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.is_available" title="Link to this definition">¶</a></dt>
+<dd><p>Checks if external emulator executable or script is available.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>True if available, False otherwise.</p>
+</dd>
+<dt class="field-even">Exceptions<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.resolve_target">
+<span class="sig-name descname"><span class="pre">resolve_target</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/scarajectory/infrastructure/gui/emulator/locator/locator.html#EmulatorLocator.resolve_target"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.resolve_target" title="Link to this definition">¶</a></dt>
+<dd><p>Resolves target type and path across environment, config, PATH, and dev fallback.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Tuple of target type (binary, script, or none) and target path string.</p>
+</dd>
+<dt class="field-even">Exceptions<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">scarajectory.infrastructure.gui.emulator.locator.locator module</a><ul>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator</span></code></a><ul>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.COMMAND_EMULATOR"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.COMMAND_EMULATOR</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.CONFIG_ENCODING"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.CONFIG_ENCODING</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.CONFIG_FILE_NAME"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.CONFIG_FILE_NAME</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.CONFIG_KEY_MAIN_MODULE"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.CONFIG_KEY_MAIN_MODULE</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.CONFIG_KEY_TOOL_PATH"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.CONFIG_KEY_TOOL_PATH</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.DEFAULT_CONFIG_PATH"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.DEFAULT_CONFIG_PATH</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.DEFAULT_MAIN_MODULE"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.DEFAULT_MAIN_MODULE</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.DEV_REL_PARTS"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.DEV_REL_PARTS</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.ENV_MAIN_MODULE"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.ENV_MAIN_MODULE</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.ENV_PYTHONPATH"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.ENV_PYTHONPATH</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.ENV_TOOL_PATH"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.ENV_TOOL_PATH</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.EXECUTABLE_NAME"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.EXECUTABLE_NAME</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.FILE_READ_MODE"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.FILE_READ_MODE</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.OPTION_FILE"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.OPTION_FILE</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.PYTHON_EXT"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.PYTHON_EXT</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.TARGET_BINARY"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.TARGET_BINARY</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.TARGET_NONE"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.TARGET_NONE</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.TARGET_SCRIPT"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.TARGET_SCRIPT</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.USER_CONFIG_DIR"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.USER_CONFIG_DIR</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator._config_path"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator._config_path</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.build_command"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.build_command()</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.build_environment"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.build_environment()</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.get_version"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.get_version()</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.is_available"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.is_available()</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.emulator.locator.locator.EmulatorLocator.resolve_target"><code class="docutils literal notranslate"><span class="pre">EmulatorLocator.resolve_target()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="scarajectory.infrastructure.gui.emulator.locator.ilocator.html"
+                          title="previous chapter">scarajectory.infrastructure.gui.emulator.locator.ilocator module</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="scarajectory.infrastructure.gui.layout.html"
+                          title="next chapter">scarajectory.infrastructure.gui.layout package</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/scarajectory.infrastructure.gui.emulator.locator.locator.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.infrastructure.gui.layout.html" title="scarajectory.infrastructure.gui.layout package"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.infrastructure.gui.emulator.locator.ilocator.html" title="scarajectory.infrastructure.gui.emulator.locator.ilocator module"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">scarajectory 1.0.4 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" >scarajectory</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="scarajectory.html" >scarajectory package</a> &#187;</li>
+          <li class="nav-item nav-item-3"><a href="scarajectory.infrastructure.html" >scarajectory.infrastructure package</a> &#187;</li>
+          <li class="nav-item nav-item-4"><a href="scarajectory.infrastructure.gui.html" >scarajectory.infrastructure.gui package</a> &#187;</li>
+          <li class="nav-item nav-item-5"><a href="scarajectory.infrastructure.gui.emulator.html" >scarajectory.infrastructure.gui.emulator package</a> &#187;</li>
+          <li class="nav-item nav-item-6"><a href="scarajectory.infrastructure.gui.emulator.locator.html" >scarajectory.infrastructure.gui.emulator.locator package</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">scarajectory.infrastructure.gui.emulator.locator.locator module</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2027, Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>
