@@ -4,7 +4,7 @@
 Module
     engine_test.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     scarajectory is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -24,8 +24,10 @@ from __future__ import annotations
 from unittest import TestCase, main
 from unittest.mock import MagicMock
 
-from ats_utilities.exceptions import ATSRuntimeError, ATSValueError
+from ats_utilities.exceptions.ats_runtime_error import ATSRuntimeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 from ats_utilities.option.imanager import IOptionManager
+from ats_utilities.option.strategy.iparser_strategy import IParserStrategy
 
 from scarajectory.infrastructure.cli.engine import CLI
 from scarajectory.infrastructure.cli.setup.bundle import CLIBundle
@@ -34,10 +36,10 @@ from scarajectory.infrastructure.command.idefinition import ICommandDefinition
 from scarajectory.infrastructure.command.iexecutor import ICommandExecutor
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/scarajectory'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/scarajectory'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/scarajectory/blob/dev/LICENSE'
-__version__ = '1.0.3'
+__version__ = '1.0.4'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -78,14 +80,14 @@ class CLITestCase(TestCase):
         cli = CLI(self.bundle)
         self.assertTrue(cli.is_initialized())
         self.assertIsInstance(str(cli), str)
-        self.mock_parser.register_commands.assert_called_once_with(
+        self.mock_parser.strategy.register_commands.assert_called_once_with(
             [self.mock_definition]
         )
 
     def test_run_success(self) -> None:
         '''Verifies execution of matched command strategy and returned result mapping.'''
         cli = CLI(self.bundle)
-        self.mock_parser.parse_command.return_value = (
+        self.mock_parser.strategy.parse_command.return_value = (
             'test_cmd', {'target': 'studio'}
         )
         expected = {'returncode': 0, 'stdout': 'Done', 'stderr': ''}
@@ -100,7 +102,7 @@ class CLITestCase(TestCase):
     def test_run_command_not_found(self) -> None:
         '''Verifies error mapping when parser outputs unknown command name.'''
         cli = CLI(self.bundle)
-        self.mock_parser.parse_command.return_value = (
+        self.mock_parser.strategy.parse_command.return_value = (
             'unknown_cmd', {}
         )
         result = cli.run()
@@ -110,14 +112,14 @@ class CLITestCase(TestCase):
     def test_run_exceptions(self) -> None:
         '''Verifies catching ATS exceptions during argument parsing.'''
         cli = CLI(self.bundle)
-        self.mock_parser.parse_command.side_effect = ATSValueError(
+        self.mock_parser.strategy.parse_command.side_effect = ATSValueError(
             'Missing option'
         )
         result = cli.run()
         self.assertEqual(result['returncode'], 1)
         self.assertIn('Missing option', str(result['stderr']))
 
-        self.mock_parser.parse_command.side_effect = ATSRuntimeError(
+        self.mock_parser.strategy.parse_command.side_effect = ATSRuntimeError(
             'Parsing error'
         )
         result_runtime = cli.run()

@@ -1,3 +1,59 @@
 [build-system]
-requires = ['setuptools', 'wheel']
-build-backend = 'setuptools.build_meta'
+requires = ["setuptools>=77.0.0", "packaging>=24.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scarajectory"
+version = "1.0.4"
+description = "SCARA Motion Trajectory Studio, CAD Vector Editor and Hardware Serial Streamer."
+readme = { file = "README.md", content-type = "text/markdown" }
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [
+    { name = "Vladimir Roncevic", email = "elektron.ronca@gmail.com" }
+]
+keywords = [
+    "scara",
+    "trajectory",
+    "cad",
+    "cam",
+    "motion-planning",
+    "robotics",
+    "serial-streamer",
+]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "ats-utilities",
+    "pyserial",
+    "scaracom",
+    "scaralang",
+]
+
+[project.urls]
+Homepage = "https://github.com/vroncevic/scarajectory"
+Repository = "https://github.com/vroncevic/scarajectory"
+
+[dependency-groups]
+dev = [
+    "build",
+    "coverage",
+    "pylint",
+]
+docs = [
+    "sphinx",
+]
+
+[tool.setuptools.packages.find]
+include = ["scarajectory*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+scarajectory = ["**/*"]
+
+[tool.setuptools.exclude-package-data]
+scarajectory = ["*.editorconfig", "**/*.editorconfig", "*.pyc", "**/*.pyc", "*.pyo", "**/*.pyo"]

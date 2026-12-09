@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer module &#8212; scarajectory 1.0.4 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/classic.css?v=514cf933" />
+    
+    <script src="_static/documentation_options.js?v=71272d9f"></script>
+    <script src="_static/doctools.js?v=888ff710"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="scarajectory.infrastructure.gui.dsl.syntax.token module" href="scarajectory.infrastructure.gui.dsl.syntax.token.html" />
+    <link rel="prev" title="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.itokenizer module" href="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.itokenizer.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.infrastructure.gui.dsl.syntax.token.html" title="scarajectory.infrastructure.gui.dsl.syntax.token module"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.itokenizer.html" title="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.itokenizer module"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">scarajectory 1.0.4 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" >scarajectory</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="scarajectory.html" >scarajectory package</a> &#187;</li>
+          <li class="nav-item nav-item-3"><a href="scarajectory.infrastructure.html" >scarajectory.infrastructure package</a> &#187;</li>
+          <li class="nav-item nav-item-4"><a href="scarajectory.infrastructure.gui.html" >scarajectory.infrastructure.gui package</a> &#187;</li>
+          <li class="nav-item nav-item-5"><a href="scarajectory.infrastructure.gui.dsl.html" >scarajectory.infrastructure.gui.dsl package</a> &#187;</li>
+          <li class="nav-item nav-item-6"><a href="scarajectory.infrastructure.gui.dsl.syntax.html" >scarajectory.infrastructure.gui.dsl.syntax package</a> &#187;</li>
+          <li class="nav-item nav-item-7"><a href="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.html" accesskey="U">scarajectory.infrastructure.gui.dsl.syntax.tokenizer package</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer module</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="module-scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer">
+<span id="scarajectory-infrastructure-gui-dsl-syntax-tokenizer-tokenizer-module"></span><h1>scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer module<a class="headerlink" href="#module-scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer" title="Link to this heading">¶</a></h1>
+<dl class="simple">
+<dt>Module</dt><dd><p>tokenizer.py</p>
+</dd>
+<dt>Copyright</dt><dd><p>Copyright (C) 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+scarajectory is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the
+Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+scarajectory is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See the GNU General Public License for more details.
+You should have received a copy of the GNU General Public License along
+with this program. If not, see &lt;<a class="reference external" href="http://www.gnu.org/licenses/">http://www.gnu.org/licenses/</a>&gt;.</p>
+</dd>
+<dt>Info</dt><dd><p>Pure token scanning engine parsing SCARA DSL text into syntax token spans.</p>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.</span></span><span class="sig-name descname"><span class="pre">DslSyntaxTokenizer</span></span><a class="reference internal" href="_modules/scarajectory/infrastructure/gui/dsl/syntax/tokenizer/tokenizer.html#DslSyntaxTokenizer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Token scanning engine parsing SCARA DSL text into typed syntax tokens.</p>
+<p>It defines:</p>
+<blockquote>
+<div><dl class="field-list">
+<dt class="field-odd">attributes<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="line-block">
+<div class="line">TAG_COMMENT - Tag identifier for comments.</div>
+<div class="line">TAG_COMMAND - Tag identifier for primary commands.</div>
+<div class="line">TAG_KEYWORD - Tag identifier for secondary keywords.</div>
+<div class="line">TAG_PARAM - Tag identifier for named parameters.</div>
+<div class="line">TAG_NUMBER - Tag identifier for numeric literals.</div>
+<div class="line">SUPPORTED_TAGS - Tuple of all registered syntax category tags.</div>
+<div class="line">CHAR_EQUALS - Delimiter character for parameter assignments.</div>
+<div class="line">TOKEN_REGEX - Compiled regular expression matching DSL tokens.</div>
+<div class="line">COMMANDS - Frozenset of valid primary command identifiers.</div>
+<div class="line">KEYWORDS - Frozenset of valid secondary keyword identifiers.</div>
+</div>
+</dd>
+<dt class="field-even">methods<span class="colon">:</span></dt>
+<dd class="field-even"><div class="line-block">
+<div class="line">__init__ - Initializes the syntax tokenizer instance.</div>
+<div class="line">tokenize - Scans DSL source text into typed syntax tokens.</div>
+<div class="line">get_supported_tags - Returns tuple of supported tag names.</div>
+<div class="line">get_version - Returns tokenizer component version string.</div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.CHAR_EQUALS">
+<span class="sig-name descname"><span class="pre">CHAR_EQUALS</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'='</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.CHAR_EQUALS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.COMMANDS">
+<span class="sig-name descname"><span class="pre">COMMANDS</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">frozenset</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">frozenset({'ACCEL',</span> <span class="pre">'APPROACH',</span> <span class="pre">'ARC_CCW',</span> <span class="pre">'ARC_CW',</span> <span class="pre">'CALL',</span> <span class="pre">'CONFIG',</span> <span class="pre">'CONFIG_ELBOW',</span> <span class="pre">'CONFIG_MOTOR',</span> <span class="pre">'DEF',</span> <span class="pre">'DISABLE',</span> <span class="pre">'ENABLE',</span> <span class="pre">'END',</span> <span class="pre">'ESTOP',</span> <span class="pre">'FRAME_RESET',</span> <span class="pre">'FRAME_SET',</span> <span class="pre">'HOLD',</span> <span class="pre">'HOME',</span> <span class="pre">'JOG_AXIS',</span> <span class="pre">'JOG_JOINT',</span> <span class="pre">'JUMP',</span> <span class="pre">'MOVE_J',</span> <span class="pre">'MOVE_L',</span> <span class="pre">'MOVE_PALLET',</span> <span class="pre">'MOVE_REL',</span> <span class="pre">'OVERRIDE',</span> <span class="pre">'PALLET_DEF',</span> <span class="pre">'PROBE',</span> <span class="pre">'PUMP',</span> <span class="pre">'REPEAT',</span> <span class="pre">'RESUME',</span> <span class="pre">'RETRACT',</span> <span class="pre">'SPEED',</span> <span class="pre">'SPLINE',</span> <span class="pre">'SYNC',</span> <span class="pre">'TOOL',</span> <span class="pre">'TOOL_ORIENT',</span> <span class="pre">'VALVE',</span> <span class="pre">'WAIT',</span> <span class="pre">'WAIT_MS',</span> <span class="pre">'ZONE',</span> <span class="pre">'ZONE_DEF'})</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.COMMANDS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.KEYWORDS">
+<span class="sig-name descname"><span class="pre">KEYWORDS</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">frozenset</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">frozenset({'BLEND',</span> <span class="pre">'CLOSED_LOOP',</span> <span class="pre">'DOWN',</span> <span class="pre">'ELBOW',</span> <span class="pre">'EXACT',</span> <span class="pre">'FINE',</span> <span class="pre">'FIXED',</span> <span class="pre">'JOINT_LOCKED',</span> <span class="pre">'LEFT',</span> <span class="pre">'MOTOR',</span> <span class="pre">'OFF',</span> <span class="pre">'ON',</span> <span class="pre">'OPEN_LOOP',</span> <span class="pre">'RAPID',</span> <span class="pre">'RIGHT',</span> <span class="pre">'TANGENTIAL',</span> <span class="pre">'UP',</span> <span class="pre">'WORK'})</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.KEYWORDS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.SUPPORTED_TAGS">
+<span class="sig-name descname"><span class="pre">SUPPORTED_TAGS</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('dsl_comment',</span> <span class="pre">'dsl_command',</span> <span class="pre">'dsl_keyword',</span> <span class="pre">'dsl_param',</span> <span class="pre">'dsl_number')</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.SUPPORTED_TAGS" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.TAG_COMMAND">
+<span class="sig-name descname"><span class="pre">TAG_COMMAND</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'dsl_command'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.TAG_COMMAND" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.TAG_COMMENT">
+<span class="sig-name descname"><span class="pre">TAG_COMMENT</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'dsl_comment'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.TAG_COMMENT" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.TAG_KEYWORD">
+<span class="sig-name descname"><span class="pre">TAG_KEYWORD</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'dsl_keyword'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.TAG_KEYWORD" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.TAG_NUMBER">
+<span class="sig-name descname"><span class="pre">TAG_NUMBER</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'dsl_number'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.TAG_NUMBER" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.TAG_PARAM">
+<span class="sig-name descname"><span class="pre">TAG_PARAM</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'dsl_param'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.TAG_PARAM" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.TOKEN_REGEX">
+<span class="sig-name descname"><span class="pre">TOKEN_REGEX</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">Pattern</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">re.compile('(?P&lt;COMMENT&gt;[#;].*$)|(?P&lt;NUMBER&gt;[-+]?(?:\\d*\\.\\d+|\\d+)(?:[eE][-+]?\\d+)?)|(?P&lt;STRING&gt;&quot;(?:\\\\.|[^&quot;\\\\])*&quot;|\\\'(?:\\\\.|[^\\\'\\\\])*\\\')|(?P&lt;EQUALS&gt;=)|(?P&lt;COMMA&gt;,)|(?P&lt;LPAREN&gt;\\()|(?P&lt;RPAREN&gt;\\))</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.TOKEN_REGEX" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.get_supported_tags">
+<span class="sig-name descname"><span class="pre">get_supported_tags</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/scarajectory/infrastructure/gui/dsl/syntax/tokenizer/tokenizer.html#DslSyntaxTokenizer.get_supported_tags"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.get_supported_tags" title="Link to this definition">¶</a></dt>
+<dd><p>Returns sequence of supported syntax tag categories.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Tuple of tag category name strings.</p>
+</dd>
+<dt class="field-even">Exceptions<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.get_version">
+<span class="sig-name descname"><span class="pre">get_version</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/scarajectory/infrastructure/gui/dsl/syntax/tokenizer/tokenizer.html#DslSyntaxTokenizer.get_version"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.get_version" title="Link to this definition">¶</a></dt>
+<dd><p>Returns tokenizer component version string.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Semantic version string.</p>
+</dd>
+<dt class="field-even">Exceptions<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.tokenize">
+<span class="sig-name descname"><span class="pre">tokenize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">content</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="scarajectory.infrastructure.gui.dsl.syntax.token.html#scarajectory.infrastructure.gui.dsl.syntax.token.SyntaxToken" title="scarajectory.infrastructure.gui.dsl.syntax.token.SyntaxToken"><span class="pre">SyntaxToken</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/scarajectory/infrastructure/gui/dsl/syntax/tokenizer/tokenizer.html#DslSyntaxTokenizer.tokenize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.tokenize" title="Link to this definition">¶</a></dt>
+<dd><p>Scans DSL source code and yields typed syntax token spans.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>content</strong> – DSL source code content string.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Tuple of SyntaxToken instances.</p>
+</dd>
+<dt class="field-odd">Exceptions<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer module</a><ul>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer"><code class="docutils literal notranslate"><span class="pre">DslSyntaxTokenizer</span></code></a><ul>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.CHAR_EQUALS"><code class="docutils literal notranslate"><span class="pre">DslSyntaxTokenizer.CHAR_EQUALS</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.COMMANDS"><code class="docutils literal notranslate"><span class="pre">DslSyntaxTokenizer.COMMANDS</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.KEYWORDS"><code class="docutils literal notranslate"><span class="pre">DslSyntaxTokenizer.KEYWORDS</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.SUPPORTED_TAGS"><code class="docutils literal notranslate"><span class="pre">DslSyntaxTokenizer.SUPPORTED_TAGS</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.TAG_COMMAND"><code class="docutils literal notranslate"><span class="pre">DslSyntaxTokenizer.TAG_COMMAND</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.TAG_COMMENT"><code class="docutils literal notranslate"><span class="pre">DslSyntaxTokenizer.TAG_COMMENT</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.TAG_KEYWORD"><code class="docutils literal notranslate"><span class="pre">DslSyntaxTokenizer.TAG_KEYWORD</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.TAG_NUMBER"><code class="docutils literal notranslate"><span class="pre">DslSyntaxTokenizer.TAG_NUMBER</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.TAG_PARAM"><code class="docutils literal notranslate"><span class="pre">DslSyntaxTokenizer.TAG_PARAM</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.TOKEN_REGEX"><code class="docutils literal notranslate"><span class="pre">DslSyntaxTokenizer.TOKEN_REGEX</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.get_supported_tags"><code class="docutils literal notranslate"><span class="pre">DslSyntaxTokenizer.get_supported_tags()</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.get_version"><code class="docutils literal notranslate"><span class="pre">DslSyntaxTokenizer.get_version()</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.DslSyntaxTokenizer.tokenize"><code class="docutils literal notranslate"><span class="pre">DslSyntaxTokenizer.tokenize()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.itokenizer.html"
+                          title="previous chapter">scarajectory.infrastructure.gui.dsl.syntax.tokenizer.itokenizer module</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="scarajectory.infrastructure.gui.dsl.syntax.token.html"
+                          title="next chapter">scarajectory.infrastructure.gui.dsl.syntax.token module</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.infrastructure.gui.dsl.syntax.token.html" title="scarajectory.infrastructure.gui.dsl.syntax.token module"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.itokenizer.html" title="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.itokenizer module"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">scarajectory 1.0.4 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" >scarajectory</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="scarajectory.html" >scarajectory package</a> &#187;</li>
+          <li class="nav-item nav-item-3"><a href="scarajectory.infrastructure.html" >scarajectory.infrastructure package</a> &#187;</li>
+          <li class="nav-item nav-item-4"><a href="scarajectory.infrastructure.gui.html" >scarajectory.infrastructure.gui package</a> &#187;</li>
+          <li class="nav-item nav-item-5"><a href="scarajectory.infrastructure.gui.dsl.html" >scarajectory.infrastructure.gui.dsl package</a> &#187;</li>
+          <li class="nav-item nav-item-6"><a href="scarajectory.infrastructure.gui.dsl.syntax.html" >scarajectory.infrastructure.gui.dsl.syntax package</a> &#187;</li>
+          <li class="nav-item nav-item-7"><a href="scarajectory.infrastructure.gui.dsl.syntax.tokenizer.html" >scarajectory.infrastructure.gui.dsl.syntax.tokenizer package</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">scarajectory.infrastructure.gui.dsl.syntax.tokenizer.tokenizer module</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2027, Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

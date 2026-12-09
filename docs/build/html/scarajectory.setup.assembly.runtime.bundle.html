@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>scarajectory.setup.assembly.runtime.bundle module &#8212; scarajectory 1.0.4 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/classic.css?v=514cf933" />
+    
+    <script src="_static/documentation_options.js?v=71272d9f"></script>
+    <script src="_static/doctools.js?v=888ff710"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="scarajectory.setup.bundle module" href="scarajectory.setup.bundle.html" />
+    <link rel="prev" title="scarajectory.setup.assembly.runtime.assembler module" href="scarajectory.setup.assembly.runtime.assembler.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.setup.bundle.html" title="scarajectory.setup.bundle module"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.setup.assembly.runtime.assembler.html" title="scarajectory.setup.assembly.runtime.assembler module"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">scarajectory 1.0.4 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" >scarajectory</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="scarajectory.html" >scarajectory package</a> &#187;</li>
+          <li class="nav-item nav-item-3"><a href="scarajectory.setup.html" >scarajectory.setup package</a> &#187;</li>
+          <li class="nav-item nav-item-4"><a href="scarajectory.setup.assembly.html" >scarajectory.setup.assembly package</a> &#187;</li>
+          <li class="nav-item nav-item-5"><a href="scarajectory.setup.assembly.runtime.html" accesskey="U">scarajectory.setup.assembly.runtime package</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">scarajectory.setup.assembly.runtime.bundle module</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="module-scarajectory.setup.assembly.runtime.bundle">
+<span id="scarajectory-setup-assembly-runtime-bundle-module"></span><h1>scarajectory.setup.assembly.runtime.bundle module<a class="headerlink" href="#module-scarajectory.setup.assembly.runtime.bundle" title="Link to this heading">¶</a></h1>
+<dl class="simple">
+<dt>Module</dt><dd><p>bundle.py</p>
+</dd>
+<dt>Copyright</dt><dd><p>Copyright (C) 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+scarajectory is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the
+Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+scarajectory is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See the GNU General Public License for more details.
+You should have received a copy of the GNU General Public License along
+with this program. If not, see &lt;<a class="reference external" href="http://www.gnu.org/licenses/">http://www.gnu.org/licenses/</a>&gt;.</p>
+</dd>
+<dt>Info</dt><dd><p>Immutable value bundle holding runtime infrastructure subsystems.</p>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">scarajectory.setup.assembly.runtime.bundle.</span></span><span class="sig-name descname"><span class="pre">AppRuntimeBundle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">connection_repo</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ISerialPreferenceRepository</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transport</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ITransport</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">streaming</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="scarajectory.infrastructure.streaming.provides.html#scarajectory.infrastructure.streaming.provides.StreamingProvides" title="scarajectory.infrastructure.streaming.provides.StreamingProvides"><span class="pre">StreamingProvides</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">loader</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="scarajectory.core.service.storage.iloader.html#scarajectory.core.service.storage.iloader.IPlanLoader" title="scarajectory.core.service.storage.iloader.IPlanLoader"><span class="pre">IPlanLoader</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">storer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="scarajectory.core.service.storage.istorer.html#scarajectory.core.service.storage.istorer.IPlanStorer" title="scarajectory.core.service.storage.istorer.IPlanStorer"><span class="pre">IPlanStorer</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">workspace</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="scarajectory.infrastructure.storage.workspace.imanager.html#scarajectory.infrastructure.storage.workspace.imanager.IWorkspaceManager" title="scarajectory.infrastructure.storage.workspace.imanager.IWorkspaceManager"><span class="pre">IWorkspaceManager</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/scarajectory/setup/assembly/runtime/bundle.html#AppRuntimeBundle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Bundle containing assembled runtime infrastructure adapters.</p>
+<p>It defines:</p>
+<blockquote>
+<div><dl class="field-list">
+<dt class="field-odd">attributes<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="line-block">
+<div class="line">connection_repo - Preferences storage for connections.</div>
+<div class="line">transport - ITransport communication layer instance.</div>
+<div class="line">streaming - StreamingProvides real-time dispatch services.</div>
+<div class="line">loader - IPlanLoader plan and file reader port.</div>
+<div class="line">storer - IPlanStorer plan and file writer port.</div>
+<div class="line">workspace - User workspace manager for script examples.</div>
+</div>
+</dd>
+<dt class="field-even">methods<span class="colon">:</span></dt>
+<dd class="field-even"><div class="line-block">
+<div class="line">streamer - Returns playback controller for backward compatibility.</div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle.connection_repo">
+<span class="sig-name descname"><span class="pre">connection_repo</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ISerialPreferenceRepository</span></em><a class="headerlink" href="#scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle.connection_repo" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle.loader">
+<span class="sig-name descname"><span class="pre">loader</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="scarajectory.core.service.storage.iloader.html#scarajectory.core.service.storage.iloader.IPlanLoader" title="scarajectory.core.service.storage.iloader.IPlanLoader"><span class="pre">IPlanLoader</span></a></em><a class="headerlink" href="#scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle.loader" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle.storer">
+<span class="sig-name descname"><span class="pre">storer</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="scarajectory.core.service.storage.istorer.html#scarajectory.core.service.storage.istorer.IPlanStorer" title="scarajectory.core.service.storage.istorer.IPlanStorer"><span class="pre">IPlanStorer</span></a></em><a class="headerlink" href="#scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle.storer" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle.streamer">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">streamer</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="scarajectory.core.service.streaming.playback.icontroller.html#scarajectory.core.service.streaming.playback.icontroller.IPlaybackController" title="scarajectory.core.service.streaming.playback.icontroller.IPlaybackController"><span class="pre">IPlaybackController</span></a></em><a class="headerlink" href="#scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle.streamer" title="Link to this definition">¶</a></dt>
+<dd><p>Returns motion streaming playback controller.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>IPlaybackController instance.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle.streaming">
+<span class="sig-name descname"><span class="pre">streaming</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="scarajectory.infrastructure.streaming.provides.html#scarajectory.infrastructure.streaming.provides.StreamingProvides" title="scarajectory.infrastructure.streaming.provides.StreamingProvides"><span class="pre">StreamingProvides</span></a></em><a class="headerlink" href="#scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle.streaming" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle.transport">
+<span class="sig-name descname"><span class="pre">transport</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ITransport</span></em><a class="headerlink" href="#scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle.transport" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle.workspace">
+<span class="sig-name descname"><span class="pre">workspace</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="scarajectory.infrastructure.storage.workspace.imanager.html#scarajectory.infrastructure.storage.workspace.imanager.IWorkspaceManager" title="scarajectory.infrastructure.storage.workspace.imanager.IWorkspaceManager"><span class="pre">IWorkspaceManager</span></a></em><a class="headerlink" href="#scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle.workspace" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">scarajectory.setup.assembly.runtime.bundle module</a><ul>
+<li><a class="reference internal" href="#scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle"><code class="docutils literal notranslate"><span class="pre">AppRuntimeBundle</span></code></a><ul>
+<li><a class="reference internal" href="#scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle.connection_repo"><code class="docutils literal notranslate"><span class="pre">AppRuntimeBundle.connection_repo</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle.loader"><code class="docutils literal notranslate"><span class="pre">AppRuntimeBundle.loader</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle.storer"><code class="docutils literal notranslate"><span class="pre">AppRuntimeBundle.storer</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle.streamer"><code class="docutils literal notranslate"><span class="pre">AppRuntimeBundle.streamer</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle.streaming"><code class="docutils literal notranslate"><span class="pre">AppRuntimeBundle.streaming</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle.transport"><code class="docutils literal notranslate"><span class="pre">AppRuntimeBundle.transport</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.setup.assembly.runtime.bundle.AppRuntimeBundle.workspace"><code class="docutils literal notranslate"><span class="pre">AppRuntimeBundle.workspace</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="scarajectory.setup.assembly.runtime.assembler.html"
+                          title="previous chapter">scarajectory.setup.assembly.runtime.assembler module</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="scarajectory.setup.bundle.html"
+                          title="next chapter">scarajectory.setup.bundle module</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/scarajectory.setup.assembly.runtime.bundle.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.setup.bundle.html" title="scarajectory.setup.bundle module"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.setup.assembly.runtime.assembler.html" title="scarajectory.setup.assembly.runtime.assembler module"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">scarajectory 1.0.4 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" >scarajectory</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="scarajectory.html" >scarajectory package</a> &#187;</li>
+          <li class="nav-item nav-item-3"><a href="scarajectory.setup.html" >scarajectory.setup package</a> &#187;</li>
+          <li class="nav-item nav-item-4"><a href="scarajectory.setup.assembly.html" >scarajectory.setup.assembly package</a> &#187;</li>
+          <li class="nav-item nav-item-5"><a href="scarajectory.setup.assembly.runtime.html" >scarajectory.setup.assembly.runtime package</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">scarajectory.setup.assembly.runtime.bundle module</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2027, Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

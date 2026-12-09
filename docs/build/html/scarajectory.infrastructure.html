@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>scarajectory.infrastructure package &#8212; scarajectory 1.0.4 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/classic.css?v=514cf933" />
+    
+    <script src="_static/documentation_options.js?v=71272d9f"></script>
+    <script src="_static/doctools.js?v=888ff710"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="scarajectory.infrastructure.barrier package" href="scarajectory.infrastructure.barrier.html" />
+    <link rel="prev" title="scarajectory.core.service.trajectory.validation.ivalidator module" href="scarajectory.core.service.trajectory.validation.ivalidator.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.infrastructure.barrier.html" title="scarajectory.infrastructure.barrier package"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.core.service.trajectory.validation.ivalidator.html" title="scarajectory.core.service.trajectory.validation.ivalidator module"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">scarajectory 1.0.4 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" >scarajectory</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="scarajectory.html" accesskey="U">scarajectory package</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">scarajectory.infrastructure package</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="scarajectory-infrastructure-package">
+<h1>scarajectory.infrastructure package<a class="headerlink" href="#scarajectory-infrastructure-package" title="Link to this heading">¶</a></h1>
+<section id="subpackages">
+<h2>Subpackages<a class="headerlink" href="#subpackages" title="Link to this heading">¶</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="scarajectory.infrastructure.barrier.html">scarajectory.infrastructure.barrier package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.barrier.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.barrier.factory.html">scarajectory.infrastructure.barrier.factory module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.barrier.factory.html#scarajectory.infrastructure.barrier.factory.BarrierFactory"><code class="docutils literal notranslate"><span class="pre">BarrierFactory</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.barrier.provides.html">scarajectory.infrastructure.barrier.provides module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.barrier.provides.html#scarajectory.infrastructure.barrier.provides.BarrierProvides"><code class="docutils literal notranslate"><span class="pre">BarrierProvides</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.barrier.html#module-scarajectory.infrastructure.barrier">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="scarajectory.infrastructure.cli.html">scarajectory.infrastructure.cli package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.cli.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.cli.setup.html">scarajectory.infrastructure.cli.setup package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.cli.setup.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.cli.setup.html#module-scarajectory.infrastructure.cli.setup">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.cli.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.cli.dependencies.html">scarajectory.infrastructure.cli.dependencies module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.cli.dependencies.html#scarajectory.infrastructure.cli.dependencies.CLIDependencies"><code class="docutils literal notranslate"><span class="pre">CLIDependencies</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.cli.engine.html">scarajectory.infrastructure.cli.engine module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.cli.engine.html#scarajectory.infrastructure.cli.engine.CLI"><code class="docutils literal notranslate"><span class="pre">CLI</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.cli.factory.html">scarajectory.infrastructure.cli.factory module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.cli.factory.html#scarajectory.infrastructure.cli.factory.CLIFactory"><code class="docutils literal notranslate"><span class="pre">CLIFactory</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.cli.icli.html">scarajectory.infrastructure.cli.icli module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.cli.icli.html#scarajectory.infrastructure.cli.icli.ICLI"><code class="docutils literal notranslate"><span class="pre">ICLI</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.cli.provides.html">scarajectory.infrastructure.cli.provides module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.cli.provides.html#scarajectory.infrastructure.cli.provides.CLIProvides"><code class="docutils literal notranslate"><span class="pre">CLIProvides</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.cli.html#module-scarajectory.infrastructure.cli">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="scarajectory.infrastructure.command.html">scarajectory.infrastructure.command package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.command.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.command.studio.html">scarajectory.infrastructure.command.studio package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.command.studio.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.command.studio.html#module-scarajectory.infrastructure.command.studio">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.command.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.command.bundle.html">scarajectory.infrastructure.command.bundle module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.command.bundle.html#scarajectory.infrastructure.command.bundle.CommandBundle"><code class="docutils literal notranslate"><span class="pre">CommandBundle</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.command.dependencies.html">scarajectory.infrastructure.command.dependencies module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.command.dependencies.html#scarajectory.infrastructure.command.dependencies.CommandDependencies"><code class="docutils literal notranslate"><span class="pre">CommandDependencies</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.command.factory.html">scarajectory.infrastructure.command.factory module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.command.factory.html#scarajectory.infrastructure.command.factory.CommandFactory"><code class="docutils literal notranslate"><span class="pre">CommandFactory</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.command.idefinition.html">scarajectory.infrastructure.command.idefinition module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.command.idefinition.html#scarajectory.infrastructure.command.idefinition.ICommandDefinition"><code class="docutils literal notranslate"><span class="pre">ICommandDefinition</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.command.iexecutor.html">scarajectory.infrastructure.command.iexecutor module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.command.iexecutor.html#scarajectory.infrastructure.command.iexecutor.ICommandExecutor"><code class="docutils literal notranslate"><span class="pre">ICommandExecutor</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.command.provides.html">scarajectory.infrastructure.command.provides module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.command.provides.html#scarajectory.infrastructure.command.provides.CommandProvides"><code class="docutils literal notranslate"><span class="pre">CommandProvides</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.command.html#module-scarajectory.infrastructure.command">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="scarajectory.infrastructure.connection.html">scarajectory.infrastructure.connection package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.connection.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.connection.dispatcher.html">scarajectory.infrastructure.connection.dispatcher package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.connection.dispatcher.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.connection.dispatcher.html#module-scarajectory.infrastructure.connection.dispatcher">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.connection.listener.html">scarajectory.infrastructure.connection.listener package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.connection.listener.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.connection.listener.html#module-scarajectory.infrastructure.connection.listener">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.connection.manager.html">scarajectory.infrastructure.connection.manager package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.connection.manager.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.connection.manager.html#module-scarajectory.infrastructure.connection.manager">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.connection.receiver.html">scarajectory.infrastructure.connection.receiver package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.connection.receiver.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.connection.receiver.html#module-scarajectory.infrastructure.connection.receiver">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.connection.router.html">scarajectory.infrastructure.connection.router package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.connection.router.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.connection.router.html#module-scarajectory.infrastructure.connection.router">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.connection.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.connection.dependencies.html">scarajectory.infrastructure.connection.dependencies module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.connection.dependencies.html#scarajectory.infrastructure.connection.dependencies.ConnectionDependencies"><code class="docutils literal notranslate"><span class="pre">ConnectionDependencies</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.connection.factory.html">scarajectory.infrastructure.connection.factory module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.connection.factory.html#scarajectory.infrastructure.connection.factory.ConnectionFactory"><code class="docutils literal notranslate"><span class="pre">ConnectionFactory</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.connection.provides.html">scarajectory.infrastructure.connection.provides module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.connection.provides.html#scarajectory.infrastructure.connection.provides.ConnectionProvides"><code class="docutils literal notranslate"><span class="pre">ConnectionProvides</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.connection.html#module-scarajectory.infrastructure.connection">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="scarajectory.infrastructure.gui.html">scarajectory.infrastructure.gui package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.gui.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.canvas.html">scarajectory.infrastructure.gui.canvas package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.canvas.html#subpackages">Subpackages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.canvas.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.canvas.html#module-scarajectory.infrastructure.gui.canvas">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.connection.html">scarajectory.infrastructure.gui.connection package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.connection.html#subpackages">Subpackages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.connection.html#module-scarajectory.infrastructure.gui.connection">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.console.html">scarajectory.infrastructure.gui.console package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.console.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.console.html#module-scarajectory.infrastructure.gui.console">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.controls.html">scarajectory.infrastructure.gui.controls package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.controls.html#subpackages">Subpackages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.controls.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.controls.html#module-scarajectory.infrastructure.gui.controls">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.dsl.html">scarajectory.infrastructure.gui.dsl package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.dsl.html#subpackages">Subpackages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.dsl.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.dsl.html#module-scarajectory.infrastructure.gui.dsl">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.editor.html">scarajectory.infrastructure.gui.editor package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.editor.html#subpackages">Subpackages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.editor.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.editor.html#module-scarajectory.infrastructure.gui.editor">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.emulator.html">scarajectory.infrastructure.gui.emulator package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.emulator.html#subpackages">Subpackages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.emulator.html#module-scarajectory.infrastructure.gui.emulator">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.layout.html">scarajectory.infrastructure.gui.layout package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.layout.html#subpackages">Subpackages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.layout.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.layout.html#module-scarajectory.infrastructure.gui.layout">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.manipulator.html">scarajectory.infrastructure.gui.manipulator package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.manipulator.html#subpackages">Subpackages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.manipulator.html#module-scarajectory.infrastructure.gui.manipulator">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.menu.html">scarajectory.infrastructure.gui.menu package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.menu.html#subpackages">Subpackages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.menu.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.menu.html#module-scarajectory.infrastructure.gui.menu">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.model.html">scarajectory.infrastructure.gui.model package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.model.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.model.html#module-scarajectory.infrastructure.gui.model">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.preview.html">scarajectory.infrastructure.gui.preview package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.preview.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.preview.html#module-scarajectory.infrastructure.gui.preview">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.splash.html">scarajectory.infrastructure.gui.splash package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.splash.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.splash.html#module-scarajectory.infrastructure.gui.splash">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.streaming.html">scarajectory.infrastructure.gui.streaming package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.streaming.html#subpackages">Subpackages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.streaming.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.streaming.html#module-scarajectory.infrastructure.gui.streaming">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.theme.html">scarajectory.infrastructure.gui.theme package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.theme.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.theme.html#module-scarajectory.infrastructure.gui.theme">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.toolbar.html">scarajectory.infrastructure.gui.toolbar package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.toolbar.html#subpackages">Subpackages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.toolbar.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.toolbar.html#module-scarajectory.infrastructure.gui.toolbar">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.validation.html">scarajectory.infrastructure.gui.validation package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.validation.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.validation.html#module-scarajectory.infrastructure.gui.validation">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.gui.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.bundle.html">scarajectory.infrastructure.gui.bundle module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.bundle.html#scarajectory.infrastructure.gui.bundle.GUIBundle"><code class="docutils literal notranslate"><span class="pre">GUIBundle</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.dependencies.html">scarajectory.infrastructure.gui.dependencies module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.dependencies.html#scarajectory.infrastructure.gui.dependencies.GUIDependencies"><code class="docutils literal notranslate"><span class="pre">GUIDependencies</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.factory.html">scarajectory.infrastructure.gui.factory module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.factory.html#scarajectory.infrastructure.gui.factory.GUIFactory"><code class="docutils literal notranslate"><span class="pre">GUIFactory</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.gui.html">scarajectory.infrastructure.gui.gui module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.gui.html#scarajectory.infrastructure.gui.gui.ScarajectoryGUI"><code class="docutils literal notranslate"><span class="pre">ScarajectoryGUI</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.igui.html">scarajectory.infrastructure.gui.igui module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.igui.html#scarajectory.infrastructure.gui.igui.IGUI"><code class="docutils literal notranslate"><span class="pre">IGUI</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.provides.html">scarajectory.infrastructure.gui.provides module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.provides.html#scarajectory.infrastructure.gui.provides.GUIProvides"><code class="docutils literal notranslate"><span class="pre">GUIProvides</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.gui.storage_dependencies.html">scarajectory.infrastructure.gui.storage_dependencies module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.gui.storage_dependencies.html#scarajectory.infrastructure.gui.storage_dependencies.StorageDependencies"><code class="docutils literal notranslate"><span class="pre">StorageDependencies</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.gui.html#module-scarajectory.infrastructure.gui">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="scarajectory.infrastructure.manipulator.html">scarajectory.infrastructure.manipulator package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.manipulator.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.manipulator.jog.html">scarajectory.infrastructure.manipulator.jog package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.manipulator.jog.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.manipulator.jog.html#module-scarajectory.infrastructure.manipulator.jog">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.manipulator.motion.html">scarajectory.infrastructure.manipulator.motion package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.manipulator.motion.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.manipulator.motion.html#module-scarajectory.infrastructure.manipulator.motion">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.manipulator.query.html">scarajectory.infrastructure.manipulator.query package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.manipulator.query.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.manipulator.query.html#module-scarajectory.infrastructure.manipulator.query">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.manipulator.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.manipulator.dependencies.html">scarajectory.infrastructure.manipulator.dependencies module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.manipulator.dependencies.html#scarajectory.infrastructure.manipulator.dependencies.ManipulatorDependencies"><code class="docutils literal notranslate"><span class="pre">ManipulatorDependencies</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.manipulator.factory.html">scarajectory.infrastructure.manipulator.factory module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.manipulator.factory.html#scarajectory.infrastructure.manipulator.factory.ManipulatorFactory"><code class="docutils literal notranslate"><span class="pre">ManipulatorFactory</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.manipulator.provides.html">scarajectory.infrastructure.manipulator.provides module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.manipulator.provides.html#scarajectory.infrastructure.manipulator.provides.ManipulatorProvides"><code class="docutils literal notranslate"><span class="pre">ManipulatorProvides</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.manipulator.html#module-scarajectory.infrastructure.manipulator">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="scarajectory.infrastructure.pacing.html">scarajectory.infrastructure.pacing package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.pacing.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.pacing.controller.html">scarajectory.infrastructure.pacing.controller package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.pacing.controller.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.pacing.controller.html#module-scarajectory.infrastructure.pacing.controller">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.pacing.coordinator.html">scarajectory.infrastructure.pacing.coordinator package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.pacing.coordinator.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.pacing.coordinator.html#module-scarajectory.infrastructure.pacing.coordinator">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.pacing.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.pacing.dependencies.html">scarajectory.infrastructure.pacing.dependencies module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.pacing.dependencies.html#scarajectory.infrastructure.pacing.dependencies.PacingDependencies"><code class="docutils literal notranslate"><span class="pre">PacingDependencies</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.pacing.factory.html">scarajectory.infrastructure.pacing.factory module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.pacing.factory.html#scarajectory.infrastructure.pacing.factory.PacingFactory"><code class="docutils literal notranslate"><span class="pre">PacingFactory</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.pacing.provides.html">scarajectory.infrastructure.pacing.provides module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.pacing.provides.html#scarajectory.infrastructure.pacing.provides.PacingProvides"><code class="docutils literal notranslate"><span class="pre">PacingProvides</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.pacing.html#module-scarajectory.infrastructure.pacing">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="scarajectory.infrastructure.packet.html">scarajectory.infrastructure.packet package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.packet.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.packet.dependencies.html">scarajectory.infrastructure.packet.dependencies module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.packet.dependencies.html#scarajectory.infrastructure.packet.dependencies.PacketDependencies"><code class="docutils literal notranslate"><span class="pre">PacketDependencies</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.packet.factory.html">scarajectory.infrastructure.packet.factory module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.packet.factory.html#scarajectory.infrastructure.packet.factory.PacketFactory"><code class="docutils literal notranslate"><span class="pre">PacketFactory</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.packet.istrategy.html">scarajectory.infrastructure.packet.istrategy module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.packet.istrategy.html#scarajectory.infrastructure.packet.istrategy.IPacketStrategy"><code class="docutils literal notranslate"><span class="pre">IPacketStrategy</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.packet.provides.html">scarajectory.infrastructure.packet.provides module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.packet.provides.html#scarajectory.infrastructure.packet.provides.PacketProvides"><code class="docutils literal notranslate"><span class="pre">PacketProvides</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.packet.strategy.html">scarajectory.infrastructure.packet.strategy module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.packet.strategy.html#scarajectory.infrastructure.packet.strategy.BinaryPacketStrategy"><code class="docutils literal notranslate"><span class="pre">BinaryPacketStrategy</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.packet.html#module-scarajectory.infrastructure.packet">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="scarajectory.infrastructure.preferences.html">scarajectory.infrastructure.preferences package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.preferences.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.preferences.serial.html">scarajectory.infrastructure.preferences.serial package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.preferences.serial.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.preferences.serial.html#module-scarajectory.infrastructure.preferences.serial">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.preferences.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.preferences.dependencies.html">scarajectory.infrastructure.preferences.dependencies module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.preferences.dependencies.html#scarajectory.infrastructure.preferences.dependencies.PreferencesDependencies"><code class="docutils literal notranslate"><span class="pre">PreferencesDependencies</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.preferences.factory.html">scarajectory.infrastructure.preferences.factory module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.preferences.factory.html#scarajectory.infrastructure.preferences.factory.PreferencesFactory"><code class="docutils literal notranslate"><span class="pre">PreferencesFactory</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.preferences.provides.html">scarajectory.infrastructure.preferences.provides module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.preferences.provides.html#scarajectory.infrastructure.preferences.provides.PreferencesProvides"><code class="docutils literal notranslate"><span class="pre">PreferencesProvides</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.preferences.html#module-scarajectory.infrastructure.preferences">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="scarajectory.infrastructure.scaralang.html">scarajectory.infrastructure.scaralang package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.scaralang.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.scaralang.avoidance.html">scarajectory.infrastructure.scaralang.avoidance package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.scaralang.avoidance.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.scaralang.avoidance.html#module-scarajectory.infrastructure.scaralang.avoidance">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.scaralang.boundary.html">scarajectory.infrastructure.scaralang.boundary package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.scaralang.boundary.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.scaralang.boundary.html#module-scarajectory.infrastructure.scaralang.boundary">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.scaralang.discretizer.html">scarajectory.infrastructure.scaralang.discretizer package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.scaralang.discretizer.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.scaralang.discretizer.html#module-scarajectory.infrastructure.scaralang.discretizer">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.scaralang.shape.html">scarajectory.infrastructure.scaralang.shape package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.scaralang.shape.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.scaralang.shape.html#module-scarajectory.infrastructure.scaralang.shape">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.scaralang.validation.html">scarajectory.infrastructure.scaralang.validation package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.scaralang.validation.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.scaralang.validation.html#module-scarajectory.infrastructure.scaralang.validation">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.scaralang.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.scaralang.dependencies.html">scarajectory.infrastructure.scaralang.dependencies module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.scaralang.dependencies.html#scarajectory.infrastructure.scaralang.dependencies.ScaralangDependencies"><code class="docutils literal notranslate"><span class="pre">ScaralangDependencies</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.scaralang.factory.html">scarajectory.infrastructure.scaralang.factory module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.scaralang.factory.html#scarajectory.infrastructure.scaralang.factory.ScaralangFactory"><code class="docutils literal notranslate"><span class="pre">ScaralangFactory</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.scaralang.provides.html">scarajectory.infrastructure.scaralang.provides module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.scaralang.provides.html#scarajectory.infrastructure.scaralang.provides.ScaralangProvides"><code class="docutils literal notranslate"><span class="pre">ScaralangProvides</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.scaralang.html#module-scarajectory.infrastructure.scaralang">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="scarajectory.infrastructure.settings.html">scarajectory.infrastructure.settings package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.settings.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.settings.bounds.html">scarajectory.infrastructure.settings.bounds package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.settings.bounds.html#subpackages">Subpackages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.settings.bounds.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.settings.bounds.html#module-scarajectory.infrastructure.settings.bounds">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.settings.communication.html">scarajectory.infrastructure.settings.communication package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.settings.communication.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.settings.communication.html#module-scarajectory.infrastructure.settings.communication">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.settings.reader.html">scarajectory.infrastructure.settings.reader package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.settings.reader.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.settings.reader.html#module-scarajectory.infrastructure.settings.reader">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.settings.transmission.html">scarajectory.infrastructure.settings.transmission package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.settings.transmission.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.settings.transmission.html#module-scarajectory.infrastructure.settings.transmission">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.settings.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.settings.dependencies.html">scarajectory.infrastructure.settings.dependencies module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.settings.dependencies.html#scarajectory.infrastructure.settings.dependencies.SettingsDependencies"><code class="docutils literal notranslate"><span class="pre">SettingsDependencies</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.settings.factory.html">scarajectory.infrastructure.settings.factory module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.settings.factory.html#scarajectory.infrastructure.settings.factory.SettingsFactory"><code class="docutils literal notranslate"><span class="pre">SettingsFactory</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.settings.provides.html">scarajectory.infrastructure.settings.provides module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.settings.provides.html#scarajectory.infrastructure.settings.provides.SettingsProvides"><code class="docutils literal notranslate"><span class="pre">SettingsProvides</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.settings.html#module-scarajectory.infrastructure.settings">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="scarajectory.infrastructure.state.html">scarajectory.infrastructure.state package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.state.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.state.dependencies.html">scarajectory.infrastructure.state.dependencies module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.state.dependencies.html#scarajectory.infrastructure.state.dependencies.StateDependencies"><code class="docutils literal notranslate"><span class="pre">StateDependencies</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.state.factory.html">scarajectory.infrastructure.state.factory module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.state.factory.html#scarajectory.infrastructure.state.factory.StateFactory"><code class="docutils literal notranslate"><span class="pre">StateFactory</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.state.imachine.html">scarajectory.infrastructure.state.imachine module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.state.imachine.html#scarajectory.infrastructure.state.imachine.IStreamStateMachine"><code class="docutils literal notranslate"><span class="pre">IStreamStateMachine</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.state.machine.html">scarajectory.infrastructure.state.machine module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.state.machine.html#scarajectory.infrastructure.state.machine.StreamStateMachine"><code class="docutils literal notranslate"><span class="pre">StreamStateMachine</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.state.provides.html">scarajectory.infrastructure.state.provides module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.state.provides.html#scarajectory.infrastructure.state.provides.StateProvides"><code class="docutils literal notranslate"><span class="pre">StateProvides</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.state.html#module-scarajectory.infrastructure.state">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="scarajectory.infrastructure.storage.html">scarajectory.infrastructure.storage package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.storage.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.storage.config_io.html">scarajectory.infrastructure.storage.config_io package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.storage.config_io.html#subpackages">Subpackages</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.storage.config_io.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.storage.config_io.html#module-scarajectory.infrastructure.storage.config_io">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.storage.plan.html">scarajectory.infrastructure.storage.plan package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.storage.plan.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.storage.plan.html#module-scarajectory.infrastructure.storage.plan">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.storage.serializer.html">scarajectory.infrastructure.storage.serializer package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.storage.serializer.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.storage.serializer.html#module-scarajectory.infrastructure.storage.serializer">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.storage.workspace.html">scarajectory.infrastructure.storage.workspace package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.storage.workspace.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.storage.workspace.html#module-scarajectory.infrastructure.storage.workspace">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.storage.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.storage.dependencies.html">scarajectory.infrastructure.storage.dependencies module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.storage.dependencies.html#scarajectory.infrastructure.storage.dependencies.StorageDependencies"><code class="docutils literal notranslate"><span class="pre">StorageDependencies</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.storage.factory.html">scarajectory.infrastructure.storage.factory module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.storage.factory.html#scarajectory.infrastructure.storage.factory.StorageFactory"><code class="docutils literal notranslate"><span class="pre">StorageFactory</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.storage.provides.html">scarajectory.infrastructure.storage.provides module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.storage.provides.html#scarajectory.infrastructure.storage.provides.StorageProvides"><code class="docutils literal notranslate"><span class="pre">StorageProvides</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.storage.html#module-scarajectory.infrastructure.storage">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="scarajectory.infrastructure.streaming.html">scarajectory.infrastructure.streaming package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.streaming.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.streaming.assembly.html">scarajectory.infrastructure.streaming.assembly package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.streaming.assembly.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.streaming.assembly.html#module-scarajectory.infrastructure.streaming.assembly">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.streaming.binary.html">scarajectory.infrastructure.streaming.binary package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.streaming.binary.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.streaming.binary.html#module-scarajectory.infrastructure.streaming.binary">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.streaming.control.html">scarajectory.infrastructure.streaming.control package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.streaming.control.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.streaming.control.html#module-scarajectory.infrastructure.streaming.control">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.streaming.observer.html">scarajectory.infrastructure.streaming.observer package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.streaming.observer.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.streaming.observer.html#module-scarajectory.infrastructure.streaming.observer">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.streaming.playback.html">scarajectory.infrastructure.streaming.playback package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.streaming.playback.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.streaming.playback.html#module-scarajectory.infrastructure.streaming.playback">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.streaming.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.streaming.dependencies.html">scarajectory.infrastructure.streaming.dependencies module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.streaming.dependencies.html#scarajectory.infrastructure.streaming.dependencies.StreamingDependencies"><code class="docutils literal notranslate"><span class="pre">StreamingDependencies</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.streaming.factory.html">scarajectory.infrastructure.streaming.factory module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.streaming.factory.html#scarajectory.infrastructure.streaming.factory.StreamingFactory"><code class="docutils literal notranslate"><span class="pre">StreamingFactory</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.streaming.provides.html">scarajectory.infrastructure.streaming.provides module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.streaming.provides.html#scarajectory.infrastructure.streaming.provides.StreamingProvides"><code class="docutils literal notranslate"><span class="pre">StreamingProvides</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.streaming.html#module-scarajectory.infrastructure.streaming">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="scarajectory.infrastructure.tool.html">scarajectory.infrastructure.tool package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.tool.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.tool.controller.html">scarajectory.infrastructure.tool.controller package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.tool.controller.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.tool.controller.html#module-scarajectory.infrastructure.tool.controller">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.tool.worker.html">scarajectory.infrastructure.tool.worker package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.tool.worker.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.tool.worker.html#module-scarajectory.infrastructure.tool.worker">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.tool.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.tool.dependencies.html">scarajectory.infrastructure.tool.dependencies module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.tool.dependencies.html#scarajectory.infrastructure.tool.dependencies.ToolDependencies"><code class="docutils literal notranslate"><span class="pre">ToolDependencies</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.tool.factory.html">scarajectory.infrastructure.tool.factory module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.tool.factory.html#scarajectory.infrastructure.tool.factory.ToolFactory"><code class="docutils literal notranslate"><span class="pre">ToolFactory</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.tool.provides.html">scarajectory.infrastructure.tool.provides module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.tool.provides.html#scarajectory.infrastructure.tool.provides.ToolProvides"><code class="docutils literal notranslate"><span class="pre">ToolProvides</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.tool.html#module-scarajectory.infrastructure.tool">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="scarajectory.infrastructure.worker.html">scarajectory.infrastructure.worker package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.worker.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.worker.dispatcher.html">scarajectory.infrastructure.worker.dispatcher package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.worker.dispatcher.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.worker.dispatcher.html#module-scarajectory.infrastructure.worker.dispatcher">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.worker.drainer.html">scarajectory.infrastructure.worker.drainer package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.worker.drainer.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.worker.drainer.html#module-scarajectory.infrastructure.worker.drainer">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.worker.execution.html">scarajectory.infrastructure.worker.execution package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.worker.execution.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.worker.execution.html#module-scarajectory.infrastructure.worker.execution">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.worker.handler.html">scarajectory.infrastructure.worker.handler package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.worker.handler.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.worker.handler.html#module-scarajectory.infrastructure.worker.handler">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.worker.parser.html">scarajectory.infrastructure.worker.parser package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.worker.parser.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.worker.parser.html#module-scarajectory.infrastructure.worker.parser">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.worker.receiver.html">scarajectory.infrastructure.worker.receiver package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.worker.receiver.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.worker.receiver.html#module-scarajectory.infrastructure.worker.receiver">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.worker.runner.html">scarajectory.infrastructure.worker.runner package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.worker.runner.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.worker.runner.html#module-scarajectory.infrastructure.worker.runner">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.worker.thread.html">scarajectory.infrastructure.worker.thread package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.worker.thread.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.worker.thread.html#module-scarajectory.infrastructure.worker.thread">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.worker.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.worker.dependencies.html">scarajectory.infrastructure.worker.dependencies module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.worker.dependencies.html#scarajectory.infrastructure.worker.dependencies.WorkerDependencies"><code class="docutils literal notranslate"><span class="pre">WorkerDependencies</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.worker.factory.html">scarajectory.infrastructure.worker.factory module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.worker.factory.html#scarajectory.infrastructure.worker.factory.WorkerFactory"><code class="docutils literal notranslate"><span class="pre">WorkerFactory</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.worker.holder.html">scarajectory.infrastructure.worker.holder module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.worker.holder.html#scarajectory.infrastructure.worker.holder.StreamSessionHolder"><code class="docutils literal notranslate"><span class="pre">StreamSessionHolder</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.worker.iexecution_worker.html">scarajectory.infrastructure.worker.iexecution_worker module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.worker.iexecution_worker.html#scarajectory.infrastructure.worker.iexecution_worker.IExecutionWorker"><code class="docutils literal notranslate"><span class="pre">IExecutionWorker</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="scarajectory.infrastructure.worker.provides.html">scarajectory.infrastructure.worker.provides module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="scarajectory.infrastructure.worker.provides.html#scarajectory.infrastructure.worker.provides.WorkerProvides"><code class="docutils literal notranslate"><span class="pre">WorkerProvides</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="scarajectory.infrastructure.worker.html#module-scarajectory.infrastructure.worker">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="module-scarajectory.infrastructure">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-scarajectory.infrastructure" title="Link to this heading">¶</a></h2>
+<dl class="simple">
+<dt>Module</dt><dd><p>__init__.py</p>
+</dd>
+<dt>Copyright</dt><dd><p>Copyright (C) 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+scarajectory is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the
+Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+scarajectory is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See the GNU General Public License for more details.
+You should have received a copy of the GNU General Public License along
+with this program. If not, see &lt;<a class="reference external" href="http://www.gnu.org/licenses/">http://www.gnu.org/licenses/</a>&gt;.</p>
+</dd>
+<dt>Info</dt><dd><p>Infrastructure adapters package initialization.</p>
+</dd>
+</dl>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">scarajectory.infrastructure package</a><ul>
+<li><a class="reference internal" href="#subpackages">Subpackages</a></li>
+<li><a class="reference internal" href="#module-scarajectory.infrastructure">Module contents</a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="scarajectory.core.service.trajectory.validation.ivalidator.html"
+                          title="previous chapter">scarajectory.core.service.trajectory.validation.ivalidator module</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="scarajectory.infrastructure.barrier.html"
+                          title="next chapter">scarajectory.infrastructure.barrier package</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/scarajectory.infrastructure.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.infrastructure.barrier.html" title="scarajectory.infrastructure.barrier package"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.core.service.trajectory.validation.ivalidator.html" title="scarajectory.core.service.trajectory.validation.ivalidator module"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">scarajectory 1.0.4 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" >scarajectory</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="scarajectory.html" >scarajectory package</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">scarajectory.infrastructure package</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2027, Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>

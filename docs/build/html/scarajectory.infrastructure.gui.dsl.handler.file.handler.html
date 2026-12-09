@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>scarajectory.infrastructure.gui.dsl.handler.file.handler module &#8212; scarajectory 1.0.4 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/classic.css?v=514cf933" />
+    
+    <script src="_static/documentation_options.js?v=71272d9f"></script>
+    <script src="_static/doctools.js?v=888ff710"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="scarajectory.infrastructure.gui.dsl.handler.file.idelegate module" href="scarajectory.infrastructure.gui.dsl.handler.file.idelegate.html" />
+    <link rel="prev" title="scarajectory.infrastructure.gui.dsl.handler.file.factory module" href="scarajectory.infrastructure.gui.dsl.handler.file.factory.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.infrastructure.gui.dsl.handler.file.idelegate.html" title="scarajectory.infrastructure.gui.dsl.handler.file.idelegate module"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.infrastructure.gui.dsl.handler.file.factory.html" title="scarajectory.infrastructure.gui.dsl.handler.file.factory module"
+             accesskey="P">previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">scarajectory 1.0.4 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" >scarajectory</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="scarajectory.html" >scarajectory package</a> &#187;</li>
+          <li class="nav-item nav-item-3"><a href="scarajectory.infrastructure.html" >scarajectory.infrastructure package</a> &#187;</li>
+          <li class="nav-item nav-item-4"><a href="scarajectory.infrastructure.gui.html" >scarajectory.infrastructure.gui package</a> &#187;</li>
+          <li class="nav-item nav-item-5"><a href="scarajectory.infrastructure.gui.dsl.html" >scarajectory.infrastructure.gui.dsl package</a> &#187;</li>
+          <li class="nav-item nav-item-6"><a href="scarajectory.infrastructure.gui.dsl.handler.html" >scarajectory.infrastructure.gui.dsl.handler package</a> &#187;</li>
+          <li class="nav-item nav-item-7"><a href="scarajectory.infrastructure.gui.dsl.handler.file.html" accesskey="U">scarajectory.infrastructure.gui.dsl.handler.file package</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">scarajectory.infrastructure.gui.dsl.handler.file.handler module</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="module-scarajectory.infrastructure.gui.dsl.handler.file.handler">
+<span id="scarajectory-infrastructure-gui-dsl-handler-file-handler-module"></span><h1>scarajectory.infrastructure.gui.dsl.handler.file.handler module<a class="headerlink" href="#module-scarajectory.infrastructure.gui.dsl.handler.file.handler" title="Link to this heading">¶</a></h1>
+<dl class="simple">
+<dt>Module</dt><dd><p>handler.py</p>
+</dd>
+<dt>Copyright</dt><dd><p>Copyright (C) 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+scarajectory is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the
+Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+scarajectory is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See the GNU General Public License for more details.
+You should have received a copy of the GNU General Public License along
+with this program. If not, see &lt;<a class="reference external" href="http://www.gnu.org/licenses/">http://www.gnu.org/licenses/</a>&gt;.</p>
+</dd>
+<dt>Info</dt><dd><p>Handles DSL file opening, saving, and example loading actions.</p>
+</dd>
+</dl>
+<dl class="py class">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">scarajectory.infrastructure.gui.dsl.handler.file.handler.</span></span><span class="sig-name descname"><span class="pre">DslFileHandler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bundle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="scarajectory.infrastructure.gui.dsl.handler.file.bundle.html#scarajectory.infrastructure.gui.dsl.handler.file.bundle.FileHandlerBundle" title="scarajectory.infrastructure.gui.dsl.handler.file.bundle.FileHandlerBundle"><span class="pre">FileHandlerBundle</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/scarajectory/infrastructure/gui/dsl/handler/file/handler.html#DslFileHandler"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Action handler executing DSL script persistence, file opening, and example loading.</p>
+<p>It defines:</p>
+<blockquote>
+<div><dl class="field-list">
+<dt class="field-odd">attributes<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="line-block">
+<div class="line">MSG_DEFAULT_DEMO - Log message when loading default fallback demo script.</div>
+<div class="line">_parent - Parent widget owning modal file dialogs.</div>
+<div class="line">_editor - Code editor structural protocol subcomponent.</div>
+<div class="line">_console - Diagnostic console view structural protocol subcomponent.</div>
+<div class="line">_catalog - Example scripts and demonstration catalog structural protocol.</div>
+<div class="line">_document_manager - Document persistence and modal dialog manager.</div>
+</div>
+</dd>
+<dt class="field-even">methods<span class="colon">:</span></dt>
+<dd class="field-even"><div class="line-block">
+<div class="line">__init__ - Initializes the file action handler with bundle.</div>
+<div class="line">open_file - Opens a .scara DSL script file from storage.</div>
+<div class="line">save_file - Persists active DSL script to a file.</div>
+<div class="line">on_example_selected - Loads example script content into editor.</div>
+<div class="line">get_version - Returns the handler version string representation.</div>
+</div>
+</dd>
+</dl>
+</div></blockquote>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler.MSG_DEFAULT_DEMO">
+<span class="sig-name descname"><span class="pre">MSG_DEFAULT_DEMO</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ℹ️</span> <span class="pre">Demonstration</span> <span class="pre">SCARA</span> <span class="pre">DSL</span> <span class="pre">script</span> <span class="pre">loaded.'</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler.MSG_DEFAULT_DEMO" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler._catalog">
+<span class="sig-name descname"><span class="pre">_catalog</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="scarajectory.infrastructure.gui.dsl.catalog.icatalog.html#scarajectory.infrastructure.gui.dsl.catalog.icatalog.IDslExampleCatalog" title="scarajectory.infrastructure.gui.dsl.catalog.icatalog.IDslExampleCatalog"><span class="pre">IDslExampleCatalog</span></a></em><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler._catalog" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler._console">
+<span class="sig-name descname"><span class="pre">_console</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="scarajectory.infrastructure.gui.dsl.console.iconsole.html#scarajectory.infrastructure.gui.dsl.console.iconsole.IDslConsoleView" title="scarajectory.infrastructure.gui.dsl.console.iconsole.IDslConsoleView"><span class="pre">IDslConsoleView</span></a></em><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler._console" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler._document_manager">
+<span class="sig-name descname"><span class="pre">_document_manager</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="scarajectory.infrastructure.gui.dsl.document.imanager.html#scarajectory.infrastructure.gui.dsl.document.imanager.IDslDocumentManager" title="scarajectory.infrastructure.gui.dsl.document.imanager.IDslDocumentManager"><span class="pre">IDslDocumentManager</span></a></em><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler._document_manager" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler._editor">
+<span class="sig-name descname"><span class="pre">_editor</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="scarajectory.infrastructure.gui.dsl.editor.ieditor.html#scarajectory.infrastructure.gui.dsl.editor.ieditor.IDslCodeEditor" title="scarajectory.infrastructure.gui.dsl.editor.ieditor.IDslCodeEditor"><span class="pre">IDslCodeEditor</span></a></em><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler._editor" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler._parent">
+<span class="sig-name descname"><span class="pre">_parent</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Widget</span></em><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler._parent" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler.get_version">
+<span class="sig-name descname"><span class="pre">get_version</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/scarajectory/infrastructure/gui/dsl/handler/file/handler.html#DslFileHandler.get_version"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler.get_version" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the handler version string representation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Handler version string.</p>
+</dd>
+<dt class="field-even">Exceptions<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler.on_example_selected">
+<span class="sig-name descname"><span class="pre">on_example_selected</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">example_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/scarajectory/infrastructure/gui/dsl/handler/file/handler.html#DslFileHandler.on_example_selected"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler.on_example_selected" title="Link to this definition">¶</a></dt>
+<dd><p>Loads the selected example script from disk into the editor.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>example_name</strong> – Name of selected example file.</p>
+</dd>
+<dt class="field-even">Exceptions<span class="colon">:</span></dt>
+<dd class="field-even"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler.open_file">
+<span class="sig-name descname"><span class="pre">open_file</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/scarajectory/infrastructure/gui/dsl/handler/file/handler.html#DslFileHandler.open_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler.open_file" title="Link to this definition">¶</a></dt>
+<dd><p>Presents modal open file dialog and loads script into editor.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Exceptions<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler.save_file">
+<span class="sig-name descname"><span class="pre">save_file</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/scarajectory/infrastructure/gui/dsl/handler/file/handler.html#DslFileHandler.save_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler.save_file" title="Link to this definition">¶</a></dt>
+<dd><p>Presents modal save file dialog and saves editor content to disk.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Exceptions<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">scarajectory.infrastructure.gui.dsl.handler.file.handler module</a><ul>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler"><code class="docutils literal notranslate"><span class="pre">DslFileHandler</span></code></a><ul>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler.MSG_DEFAULT_DEMO"><code class="docutils literal notranslate"><span class="pre">DslFileHandler.MSG_DEFAULT_DEMO</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler._catalog"><code class="docutils literal notranslate"><span class="pre">DslFileHandler._catalog</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler._console"><code class="docutils literal notranslate"><span class="pre">DslFileHandler._console</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler._document_manager"><code class="docutils literal notranslate"><span class="pre">DslFileHandler._document_manager</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler._editor"><code class="docutils literal notranslate"><span class="pre">DslFileHandler._editor</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler._parent"><code class="docutils literal notranslate"><span class="pre">DslFileHandler._parent</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler.get_version"><code class="docutils literal notranslate"><span class="pre">DslFileHandler.get_version()</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler.on_example_selected"><code class="docutils literal notranslate"><span class="pre">DslFileHandler.on_example_selected()</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler.open_file"><code class="docutils literal notranslate"><span class="pre">DslFileHandler.open_file()</span></code></a></li>
+<li><a class="reference internal" href="#scarajectory.infrastructure.gui.dsl.handler.file.handler.DslFileHandler.save_file"><code class="docutils literal notranslate"><span class="pre">DslFileHandler.save_file()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Previous topic</h4>
+    <p class="topless"><a href="scarajectory.infrastructure.gui.dsl.handler.file.factory.html"
+                          title="previous chapter">scarajectory.infrastructure.gui.dsl.handler.file.factory module</a></p>
+  </div>
+  <div>
+    <h4>Next topic</h4>
+    <p class="topless"><a href="scarajectory.infrastructure.gui.dsl.handler.file.idelegate.html"
+                          title="next chapter">scarajectory.infrastructure.gui.dsl.handler.file.idelegate module</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/scarajectory.infrastructure.gui.dsl.handler.file.handler.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Python Module Index"
+             >modules</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.infrastructure.gui.dsl.handler.file.idelegate.html" title="scarajectory.infrastructure.gui.dsl.handler.file.idelegate module"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="scarajectory.infrastructure.gui.dsl.handler.file.factory.html" title="scarajectory.infrastructure.gui.dsl.handler.file.factory module"
+             >previous</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">scarajectory 1.0.4 documentation</a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="modules.html" >scarajectory</a> &#187;</li>
+          <li class="nav-item nav-item-2"><a href="scarajectory.html" >scarajectory package</a> &#187;</li>
+          <li class="nav-item nav-item-3"><a href="scarajectory.infrastructure.html" >scarajectory.infrastructure package</a> &#187;</li>
+          <li class="nav-item nav-item-4"><a href="scarajectory.infrastructure.gui.html" >scarajectory.infrastructure.gui package</a> &#187;</li>
+          <li class="nav-item nav-item-5"><a href="scarajectory.infrastructure.gui.dsl.html" >scarajectory.infrastructure.gui.dsl package</a> &#187;</li>
+          <li class="nav-item nav-item-6"><a href="scarajectory.infrastructure.gui.dsl.handler.html" >scarajectory.infrastructure.gui.dsl.handler package</a> &#187;</li>
+          <li class="nav-item nav-item-7"><a href="scarajectory.infrastructure.gui.dsl.handler.file.html" >scarajectory.infrastructure.gui.dsl.handler.file package</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">scarajectory.infrastructure.gui.dsl.handler.file.handler module</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2027, Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.2.6.
+    </div>
+  </body>
+</html>
